@@ -54,7 +54,6 @@
 
         <ImageView
             android:id="@+id/forecast_icon"
-            style="@style/QuickWeather.Icon"
             android:layout_width="@dimen/detail_card_height"
             android:layout_height="@dimen/detail_card_height"
             android:layout_marginStart="@dimen/margin_half"

@@ -47,7 +47,6 @@
 
         <ImageView
             android:id="@+id/current_main_icon"
-            style="@style/QuickWeather.Icon"
             android:layout_width="100dp"
             android:layout_height="100dp"
             android:layout_row="0"
