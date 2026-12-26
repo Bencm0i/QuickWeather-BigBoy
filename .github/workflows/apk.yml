@@ -1,5 +1,7 @@
 name: APK
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -11,3 +13,8 @@ jobs:
       - run: chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with: {name: QuickWeather-BigBoy, path: app/build/outputs/apk/debug/*.apk}
+      - run: |
+          cp app/build/outputs/apk/debug/*.apk bigboy-$GITHUB_RUN_NUMBER.apk
+          gh release create build-$GITHUB_RUN_NUMBER bigboy-$GITHUB_RUN_NUMBER.apk --title "BigBoy $GITHUB_RUN_NUMBER" --notes "APK" --target $GITHUB_SHA
+        env:
+          GH_TOKEN: ${{ github.token }}
