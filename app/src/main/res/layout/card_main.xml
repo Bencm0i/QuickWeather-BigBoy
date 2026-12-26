@@ -45,11 +45,28 @@
         android:padding="@dimen/margin_standard"
         app:layout_constraintTop_toTopOf="parent">
 
+        <TextView
+            android:id="@+id/main_vigilance"
+            style="@style/QuickWeather.Text.Large"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_row="0"
+            android:layout_column="0"
+            android:layout_columnSpan="2"
+            android:layout_gravity="fill_horizontal"
+            android:layout_marginEnd="40dp"
+            android:layout_marginBottom="@dimen/margin_half"
+            android:paddingStart="@dimen/margin_half"
+            android:paddingEnd="@dimen/margin_half"
+            android:paddingTop="@dimen/margin_quarter"
+            android:paddingBottom="@dimen/margin_quarter"
+            android:visibility="gone" />
+
         <ImageView
             android:id="@+id/current_main_icon"
             android:layout_width="100dp"
             android:layout_height="100dp"
-            android:layout_row="0"
+            android:layout_row="1"
             android:layout_rowSpan="2"
             android:layout_column="0"
             android:layout_marginEnd="@dimen/margin_standard"
@@ -60,7 +77,7 @@
             style="@style/QuickWeather.Text.Header"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_row="0"
+            android:layout_row="1"
             android:layout_column="1"
             android:layout_gravity="fill_horizontal" />
 
@@ -69,18 +86,30 @@
             style="@style/QuickWeather.Text.Large"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_row="1"
+            android:layout_row="2"
             android:layout_column="1"
             android:layout_gravity="fill_horizontal" />
+        <com.ominous.quickweather.view.RainBars
+            android:id="@+id/main_rainbars"
+            android:layout_width="0dp"
+            android:layout_height="72dp"
+            android:layout_row="3"
+            android:layout_column="0"
+            android:layout_columnSpan="2"
+            android:layout_gravity="fill_horizontal"
+            android:visibility="gone" />
+
         <TextView
             android:id="@+id/main_nexthour"
             style="@style/QuickWeather.Text.Large"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_row="2"
+            android:layout_row="4"
             android:layout_column="0"
             android:layout_columnSpan="2"
-            android:layout_gravity="fill_horizontal" />
+            android:layout_gravity="fill_horizontal"
+            android:drawablePadding="@dimen/margin_half"
+            android:gravity="center_vertical" />
     </GridLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout

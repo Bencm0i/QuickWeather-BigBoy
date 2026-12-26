@@ -1,9 +1,13 @@
 package com.ominous.quickweather.view;
 
 import android.graphics.Color;
+import android.graphics.drawable.Drawable;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.View;
 import android.widget.TextView;
+
+import com.ominous.quickweather.R;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -21,43 +25,87 @@ import java.util.TimeZone;
 public final class NextHour {
     private static final double GUST_ALERT_KMH = 60;
 
-    public static void show(TextView view, double lat, double lon) {
+    public static void show(TextView gustView, RainBars bars, TextView banner, double lat, double lon) {
         String url = String.format(Locale.US, "https://api.open-meteo.com/v1/forecast?latitude=%f&longitude=%f"
-                + "&minutely_15=precipitation,wind_gusts_10m&forecast_minutely_15=4&wind_speed_unit=kmh", lat, lon);
-        view.setText("");
-        view.setTag(url);
+                + "&minutely_15=precipitation,wind_gusts_10m&forecast_minutely_15=5&wind_speed_unit=kmh", lat, lon);
+        gustView.setTag(url);
+        gustView.setText("");
+        gustView.setCompoundDrawablesRelative(null, null, null, null);
+        bars.setVisibility(View.GONE);
+        banner.setVisibility(View.GONE);
         new Thread(() -> {
-            String meteo = "";
             try {
                 JSONObject data = new JSONObject(get(url)).getJSONObject("minutely_15");
-                StringBuilder rain = new StringBuilder("Pluie (1 h) : ");
+                double[] mm = new double[4];
                 double total = 0, gust = 0;
+                // the first slot covers the quarter hour already elapsed
                 for (int i = 0; i < 4; i++) {
-                    double mm = data.getJSONArray("precipitation").getDouble(i);
-                    total += mm;
-                    gust = Math.max(gust, data.getJSONArray("wind_gusts_10m").getDouble(i));
-                    rain.append(mm == 0 ? "▁" : mm < 0.5 ? "▃" : mm < 2 ? "▅" : "█");
+                    mm[i] = data.getJSONArray("precipitation").getDouble(i + 1);
+                    total += mm[i];
+                    gust = Math.max(gust, data.getJSONArray("wind_gusts_10m").getDouble(i + 1));
                 }
-                meteo = (total == 0 ? "Pas de pluie dans l’heure" : rain.toString())
-                        + "\nRafales : " + Math.round(gust) + " km/h"
-                        + (gust >= GUST_ALERT_KMH ? "  ⚠ vent fort" : "");
-                post(view, url, meteo);
+                boolean rain = total > 0;
+                double g = gust;
+                post(gustView, url, () -> {
+                    if (rain) {
+                        bars.setValues(mm);
+                        bars.setVisibility(View.VISIBLE);
+                    }
+                    showGust(gustView, g, rain);
+                });
             } catch (Exception ignored) {
                 // no network: the line stays empty
             }
             try {
-                String vigilance = vigilance(lat, lon);
-                if (vigilance != null) post(view, url, meteo + "\n" + vigilance);
+                Alert alert = vigilance(lat, lon);
+                if (alert != null) post(gustView, url, () -> showBanner(banner, alert));
             } catch (Exception e) {
-                post(view, url, meteo + "\nVigilance indisponible");
+                post(gustView, url, () -> showBanner(banner, new Alert(0, "Vigilance indisponible")));
             }
         }).start();
     }
 
-    private static void post(TextView view, String tag, String text) {
+    private static void showGust(TextView view, double gust, boolean rain) {
+        boolean strong = gust >= GUST_ALERT_KMH;
+        int color = strong ? Color.rgb(239, 124, 0)
+                : view.getContext().getResources().getColor(R.color.text_primary_emphasis);
+        view.setTextColor(color);
+        view.setText((rain ? "" : "Pas de pluie dans l’heure\n")
+                + "Rafales : " + Math.round(gust) + " km/h");
+        Drawable icon = view.getContext().getResources().getDrawable(R.drawable.wind).mutate();
+        icon.setTint(color);
+        int size = Math.round(view.getTextSize() * 1.4f);
+        icon.setBounds(0, 0, size, size);
+        view.setCompoundDrawablesRelative(icon, null, null, null);
+    }
+
+    private static void showBanner(TextView view, Alert alert) {
+        if (alert.level == 1) return;
+        int background = alert.level == 2 ? Color.rgb(255, 214, 0)
+                : alert.level == 3 ? Color.rgb(255, 140, 0)
+                : alert.level == 4 ? Color.rgb(211, 47, 47) : Color.TRANSPARENT;
+        view.setBackgroundColor(background);
+        view.setTextColor(alert.level == 0
+                ? view.getContext().getResources().getColor(R.color.text_primary_emphasis)
+                : alert.level == 4 ? Color.WHITE : Color.BLACK);
+        view.setText(alert.text);
+        view.setVisibility(View.VISIBLE);
+    }
+
+    private static void post(View view, String tag, Runnable action) {
         new Handler(Looper.getMainLooper()).post(() -> {
-            if (tag.equals(view.getTag())) view.setText(text);
+            if (tag.equals(view.getTag())) action.run();
         });
+    }
+
+    private static final class Alert {
+        final int level;
+        final String text;
+
+        Alert(int level, String text) {
+            this.level = level;
+            this.text = text;
+        }
     }
 
     private static String get(String url) throws Exception {
@@ -70,7 +118,7 @@ public final class NextHour {
     }
 
     // null outside France
-    private static String vigilance(double lat, double lon) throws Exception {
+    private static Alert vigilance(double lat, double lon) throws Exception {
         JSONArray towns = new JSONArray(get(String.format(Locale.US,
                 "https://geo.api.gouv.fr/communes?lat=%f&lon=%f&fields=codeDepartement", lat, lon)));
         if (towns.length() == 0) return null;
@@ -95,10 +143,10 @@ public final class NextHour {
                 what += ", " + row.getString("phenomenon");
             }
         }
-        if (max == 0) return "Vigilance indisponible";
-        if (max == 1) return "🟢 Vigilance verte (" + dept + ")";
-        String level = max == 2 ? "🟡 Vigilance jaune" : max == 3 ? "🟠 Vigilance orange" : "🔴 Vigilance rouge";
-        return level + " (" + dept + ") : " + what;
+        if (max == 0) return new Alert(0, "Vigilance indisponible");
+        if (max == 1) return new Alert(1, "");
+        String level = max == 2 ? "Vigilance jaune" : max == 3 ? "Vigilance orange" : "Vigilance rouge";
+        return new Alert(max, level + " (" + dept + ") : " + what);
     }
 
     public static int iconColor(String name) {

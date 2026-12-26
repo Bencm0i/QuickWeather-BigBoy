@@ -64,6 +64,7 @@ public class CurrentMainCardView extends BaseMainCardView {
         mainDescription.setText(weatherString);
         if (weatherModel.locationPair != null) {
             com.ominous.quickweather.view.NextHour.show(findViewById(R.id.main_nexthour),
+                    findViewById(R.id.main_rainbars), findViewById(R.id.main_vigilance),
                     weatherModel.locationPair.first, weatherModel.locationPair.second);
         }
 

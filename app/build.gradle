@@ -27,7 +27,7 @@ android {
         minSdkVersion 21
         targetSdkVersion 36
         versionCode 112
-        versionName "2.8.7-vigilance"
+        versionName "2.8.7-retouches"
     }
     buildTypes {
         debug {
