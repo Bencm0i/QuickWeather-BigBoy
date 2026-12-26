@@ -62,8 +62,6 @@ public class CurrentMainCardView extends BaseMainCardView {
         mainIcon.setImageResource(weatherModel.currentWeather.current.weatherIconRes);
         mainTemperature.setText(temperatureString);
         mainDescription.setText(weatherString);
-        mainIcon.setColorFilter(com.ominous.quickweather.view.NextHour.iconColor(getResources()
-                .getResourceEntryName(weatherModel.currentWeather.current.weatherIconRes)));
         if (weatherModel.locationPair != null) {
             com.ominous.quickweather.view.NextHour.show(findViewById(R.id.main_nexthour),
                     weatherModel.locationPair.first, weatherModel.locationPair.second);

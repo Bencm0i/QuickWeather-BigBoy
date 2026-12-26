@@ -48,9 +48,11 @@ public class CurrentWeatherRemoteViews extends RemoteViews {
         setTextViewText(R.id.main_location, weatherLocation.isCurrentLocation ? context.getString(R.string.text_current_location) : weatherLocation.name);
         setTextViewText(R.id.current_main_temperature, weatherUtils.getTemperatureString(weatherPreferences.getTemperatureUnit(), currentWeather.current.temp, 1));
         setTextViewText(R.id.main_description, currentWeather.current.weatherDescription);
-        setImageViewBitmap(R.id.current_main_icon,
-                BitmapUtils.drawableToBitmap(
-                        ContextCompat.getDrawable(context, currentWeather.current.weatherIconRes),
-                        ColorHelper.getInstance(context).getNotificationTextColor(context).getDefaultColor() | 0xFF000000));
+        // pas de teinte : les icônes gardent leurs couleurs
+        android.graphics.drawable.Drawable icon = ContextCompat.getDrawable(context, currentWeather.current.weatherIconRes);
+        android.graphics.Bitmap bitmap = android.graphics.Bitmap.createBitmap(256, 256, android.graphics.Bitmap.Config.ARGB_8888);
+        icon.setBounds(0, 0, 256, 256);
+        icon.draw(new android.graphics.Canvas(bitmap));
+        setImageViewBitmap(R.id.current_main_icon, bitmap);
     }
 }
