@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~   Copyright 2019 - 2026 Tyler Williamson
+  ~
+  ~   This file is part of QuickWeather.
+  ~
+  ~   QuickWeather is free software: you can redistribute it and/or modify
+  ~   it under the terms of the GNU General Public License as published by
+  ~   the Free Software Foundation, either version 3 of the License, or
+  ~   (at your option) any later version.
+  ~
+  ~   QuickWeather is distributed in the hope that it will be useful,
+  ~   but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~   GNU General Public License for more details.
+  ~
+  ~   You should have received a copy of the GNU General Public License
+  ~   along with QuickWeather.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="ExtraTranslation,MissingTranslation" tools:locale="en">
+    <string name="format_uvi">%.1f UV-Index</string>
+    <string name="format_dewpoint">%s Taupunkt</string>
+    <string name="format_humidity">%s Luftfeuchtigkeit</string>
+    <string name="format_alert">Gültig bis %1$s</string>
+    <string name="format_separator">", "</string>
+    <string name="format_precipitation_chance">%1$s %2$sWahrscheinlichkeit</string>
+    <string name="format_forecast_temp">%1$s / %2$s</string>
+    <string name="format_pressure">%1$d hPa</string>
+    <string name="format_precipitation_start" tools:ignore="PluralsCandidate">%1$s in %2$d min</string>
+    <string name="format_precipitation_end" tools:ignore="PluralsCandidate">%1$s endet in %2$d min</string>
+    <string name="format_forecast_title">%1$s - %2$s</string>
+    <string name="icon_weather_desc">Aktuelles Wetter</string>
+    <string name="icon_alert_desc">Warnung</string>
+    <string name="card_graph_desc">Grafik der Temperatur- und Regenwahrscheinlichkeit über 24 Stunden</string>
+    <string name="text_current_location">Standort</string>
+    <string name="text_settings">Einstellungen</string>
+    <string name="text_locations">Orte</string>
+    <string name="text_no_location">Keine Orte ausgewählt</string>
+    <string name="text_today">Heute</string>
+    <string name="text_invalid_api_key">Ungültiger API-Schlüssel</string>
+    <string name="text_invalid_subscription">QuickWeather erfordert das „One Call by Call“ Abonnement</string>
+    <string name="text_required">Benötigt</string>
+    <string name="text_privacy_policy"><a href="https://tylerwilliamson.github.io/QuickWeather/PrivacyPolicy">Datenschutzrichtlinie</a></string>
+    <string name="text_accept">Annehmen</string>
+    <string name="text_decline">Ablehnen</string>
+    <string name="text_unknown">Unbekannt</string>
+    <string name="text_open">Öffnen</string>
+    <string name="text_check_for_updates">Aktualisierungen suchen</string>
+    <string name="text_whats_new">Was ist neu?</string>
+    <string name="text_report_a_bug">Einen Fehler melden</string>
+    <string name="text_no_new_version">Deine Version ist aktuell</string>
+    <string name="text_new_version_available">Neue Version verfügbar!</string>
+    <string name="text_error_new_version">Fehler bei der Suche nach Aktualisierungen</string>
+    <string name="text_error_getting_release">Fehler beim Finden einer Veröffentlichung</string>
+    <string name="onboarding_welcome_text_title">Willkommen</string>
+    <string name="onboarding_welcome_text_paragraph">Danke für das Installieren meiner App! QuickWeather ist KOSTENLOS, Open Source und nur auf <a href="https://play.google.com/store/apps/details?id=com.ominous.quickweather">Google Play</a>, <a href="https://f-droid.org/en/packages/com.ominous.quickweather/">F-Droid</a> und meinem <a href="https://github.com/TylerWilliamson/QuickWeather/releases">GitHub</a> verfübar. Wenn du die App aus einer anderen Quelle installiert hast, dann deinstalliere sie und lade sie aus dem Play Store, von F-Droid, oder von GitHub herunter.</string>
+    <string name="onboarding_welcome_text_thanks">Besonderer Dank</string>
+    <string name="onboarding_welcome_text_thanks_paragraph">QuickWeather funktioniert nur auf Grund von:\n• <a href="https://openweathermap.org/">OpenWeatherMap</a> und <a href="https://open-meteo.com/">Open-Meteo</a> \n• <a href="https://github.com/amitjakhu/dripicons-weather">Dripicons - Weather</a> von Amit Jakhu  \n• <a href="https://www.rainviewer.com/">RainViewer</a>  \n• <a href="https://github.com/woxblom/DragListView">ListDragView</a> (<a href="https://github.com/woxblom/DragListView/blob/master/LICENSE">Lizens</a>) von Magnus Woxblom</string>
+    <string name="onboarding_welcome_text_policies">Richtlinien</string>
+    <string name="onboarding_welcome_text_policies_paragraph">• QuickWeather ist freie Software lizensiert unter der <a href="https://www.gnu.org/licenses/">GNU General Public License</a>\n • Besuche die <a href="https://tylerwilliamson.github.io/QuickWeather/PrivacyPolicy">Datenschutzrichtlinie</a></string>
+    <string name="onboarding_location_text_title">Orte</string>
+    <string name="onboarding_location_button_other_location">Anderer Ort</string>
+    <string name="onboarding_location_button_current_location">Dieser Standort</string>
+    <string name="onboarding_location_button_clear_desc">Leeren</string>
+    <string name="onboarding_location_drag_anchor_desc">Anker setzen</string>
+    <string name="onboarding_units_text_title">Einheiten</string>
+    <string name="onboarding_units_text_temperature">Temperatur</string>
+    <string name="onboarding_units_text_wind_speed">Windgeschwindigkeit</string>
+    <string name="onboarding_units_button_celsius">Celsius</string>
+    <string name="onboarding_units_button_fahrenheit">Fahrenheit</string>
+    <string name="onboarding_ui_text_title">Benutzeroberfläche</string>
+    <string name="onboarding_ui_text_theme">Design</string>
+    <string name="onboarding_ui_button_light">Hell</string>
+    <string name="onboarding_ui_button_dark">Dunkel</string>
+    <string name="onboarding_ui_button_auto">Auto</string>
+    <string name="onboarding_notif_text_title">Benachrichtigungen</string>
+    <string name="onboarding_notif_text_alerts">Wetter-\nWarnungen</string>
+    <string name="onboarding_notif_text_weather">Aktuelles
+\nWetter</string>
+    <string name="onboarding_button_enabled">Ein</string>
+    <string name="onboarding_button_disabled">Aus</string>
+    <string name="onboarding_provider_owm_edittext_hint">OpenWeatherMap-API-Schlüssel</string>
+    <string name="onboarding_provider_owm_onecall_text_welcome">Du benötigst einen API-Schlüssel für OpenWeatherMap mit einem „One Call by Call“-Abonnement für die API „OneCall 3.0“. Falls du noch keinen besitzt, kannst du dich <a href="https://home.openweathermap.org/subscriptions/unauth_subscribe/onecall_30/base">hier</a> für einen kostenlosen API-Schlüssel registrieren. Neue API-Schlüssel brauchen eventuell ein paar Stunden um aktiviert und einsatzbereit zu sein.</string>
+    <string name="onboarding_provider_button_testapi">API-Schlüssel testen</string>
+    <string name="error_gps_disabled">Standort ist nicht abrufbar, weil das GPS ausgeschaltet ist</string>
+    <string name="error_unexpected_api_result">Unerwartetes API-Ergebnis</string>
+    <string name="error_connecting_api">Fehler beim Verbinden mit der API</string>
+    <string name="error_connecting_geocoder">Fehler beim Verbinden mit GeoCoder</string>
+    <string name="error_obtaining_weather">Fehler bei der Wetteraktualisierung</string>
+    <string name="channel_alerts_name">Wetterwarnungen</string>
+    <string name="channel_persistent_description">Statusbenachrichtigung, welche das aktuelle Wetter anzeigt</string>
+    <string name="channel_persistent_name">Aktuelles Wetter</string>
+    <string name="channel_errors_name">Wetter Fehler</string>
+    <string name="snackbar_obtaining_location">Finde Standort heraus…</string>
+    <string name="weather_desc_humid">Feucht</string>
+    <string name="weather_desc_dry">Trocken</string>
+    <string name="weather_desc_strongwinds">Starker Wind</string>
+    <string name="weather_desc_breezy">Windig</string>
+    <string name="weather_precip_rain">Regen</string>
+    <string name="weather_precip_snow">Schnee</string>
+    <string name="weather_precip_mix">Μix</string>
+    <string name="dialog_button_close">Schließen</string>
+    <string name="dialog_button_manual">Manuell</string>
+    <string name="dialog_location_disclosure_title">Offenlegung des Standorts</string>
+    <string name="dialog_location_disclosure">QuickWeather sammelt Standortdaten, um deinen momentanen Aufenthaltsort zu bestimmen. Diese Daten werden nur lokal gespeichert und verlassen das Smartphone nicht. Wenn du auch die ständigen Wettermeldungen oder -warnungen aktiviert hast, wird QuickWeather deinen Standort abrufen, selbst wenn die App geschlossen oder nicht in Nutzung ist.</string>
+    <string name="dialog_location_denied">QuickWeather braucht die Standortberechtigung, um den derzeitigen Standort zu ermitteln und dessen Wetter zur Verfügung zu stellen</string>
+    <string name="dialog_background_location">Um den Zugriff für den Hintergrundstandort zu erlauben, bitte:\n\n1. Öffne die Einstellungen für QuickWeather\n2. Navigiere zu \"%1$s\"\n3. Wähle \"%2$s\" aus\n4. Nutze \"%3$s\"\n5. Wenn vorhanden, deaktiviere \"%4$s\"</string>
+    <string name="dialog_search_location_title">Nach Ort suchen</string>
+    <string name="dialog_edit_location_title">Ort bearbeiten</string>
+    <string name="dialog_edit_location_name">Name des Orts</string>
+    <string name="dialog_edit_location_longitude">Längengrad</string>
+    <string name="dialog_edit_location_latitude">Breitengrad</string>
+    <string name="dialog_map_title">Ort wählen</string>
+    <string name="error_null_response">Null Antwort erhalten</string>
+    <string name="error_null_location">Konnte den Ort nicht finden</string>
+    <string name="error_no_results">Keine Ergebnisse</string>
+    <string name="forecast_desc">Vorhersage</string>
+    <string name="channel_alerts_description">Unwetter-Beobachtungen und -Warnungen deiner Regierung</string>
+    <string name="channel_errors_description">Fehler, welche beim Aktualisieren des Wetters auftreten</string>
+    <string name="snackbar_background_location_notifications">Standortbestimmung im Hintergrund aktivieren, um Benachrichtigungen für den derzeitigen Standort zu erhalten</string>
+    <string name="snackbar_no_location_permission">Bitte erlaube Zugriff auf den Standort, um den derzeitigen Ort zu nutzen</string>
+    <string name="dialog_location_denied_title">Standortberechtigung benötigt</string>
+    <string name="dialog_background_location_title">Hintergrundstandort einschalten</string>
+    <string name="error_creating_result">Fehler beim Erstellen eines Ergebnisobjekts</string>
+    <string name="icon_my_location_desc">Standort</string>
+    <string name="snackbar_notification_permission">Ab Android 13 benötigt QuickWeather die Berechtigung Benachrichtigungen, um Benachrichtigungen anzuzeigen</string>
+    <string name="drawer_open_desc">Menü öffnen</string>
+    <string name="drawer_close_desc">Menü schließen</string>
+    <string name="format_feelslike">Gefühlt %s</string>
+    <string name="format_visibility">%s Sichtweite</string>
+    <string name="onboarding_location_button_edit_desc">Bearbeiten</string>
+    <string name="format_alert_desc">Wetterwarnungen, %1$s, %2$s</string>
+    <string name="format_precipitation_in">%1$.2f in %2$s</string>
+    <string name="format_precipitation_in_accessibility">%1$.2f Zoll %2$s</string>
+    <string name="format_precipitation_mm">%1$.2f mm %2$s</string>
+    <string name="format_precipitation_mm_accessibility">%1$.2f Millimeter %2$s</string>
+    <string name="format_temperature_fahrenheit">%1$s°F</string>
+    <string name="format_temperature_celsius">%1$s°C</string>
+    <string name="format_speed_mph">%1$.1f mph %2$s</string>
+    <string name="format_speed_mph_accessibility">%1$.1f Meilen pro Stunde %2$s</string>
+    <string name="format_speed_kn_accessibility">%1$.1f Knoten %2$s</string>
+    <string name="format_speed_kn">%1$.1f kn %2$s</string>
+    <string name="format_speed_kmh">%1$.1f km/h %2$s</string>
+    <string name="format_speed_kmh_accessibility">%1$.1f Kilometer pro Stunde %2$s</string>
+    <string name="format_speed_ms">%1$.1f m/s %2$s</string>
+    <string name="format_speed_ms_accessibility">%1$.1f Meter pro Sekunde %2$s</string>
+    <string name="format_label_open">%1$s öffnen</string>
+    <string name="card_radar_desc">Aktuelles Radar</string>
+    <string name="onboarding_location_mylocation_desc">Standort</string>
+    <string name="onboarding_location_map_desc">Karte</string>
+    <string name="label_location_remove_action">Ort aus Liste entfernen</string>
+    <string name="label_location_edit_action">Ort bearbeiten</string>
+    <string name="label_location_choose_action">Ort wählen</string>
+    <string name="format_forecast_detail_desc">Wettervorhersage für %1$s: %2$s, Temperatur %3$s, mit %4$s</string>
+    <string name="format_forecast_desc">Wettervorhersage für %1$s: %2$s, Tägliche Höchsttemperatur %3$s, und Tägliche Tiefsttemperatur %4$s. %5$s. Wind %6$s. Luftfeuchtigkeit %7$s. Druck %8$s. Taupunkt %9$s. %10$s.</string>
+    <string name="format_current_forecast_desc">Wettervorhersage für %1$s: %2$s, Tägliche Höchsttemperatur %3$s, und Tägliche Tiefsttemperatur %4$s</string>
+    <string name="format_current_desc">Aktuell ist es %1$s, mit %2$s. %3$s. %4$s. Wind %5$s. Luftfeuchtigkeit %6$s. Druck %7$s. Taupunkt %8$s. %9$s. %10$s</string>
+    <string name="onboarding_ext_text_title">Erweiterungen</string>
+    <string name="snackbar_background_location_gadgetbridge">Standortbestimmung im Hintergrund aktivieren, um Gadgetbridge für den derzeitigen Standort zu aktualisieren</string>
+    <string name="text_invalid_value">Ungültiger Wert</string>
+    <string name="dialog_translation_title">Übersetzung</string>
+    <plurals name="format_notification_bigtitle">
+        <item quantity="one">%1$d Wetterwarnung</item>
+        <item quantity="other">%1$d Wetterwarnungen</item>
+    </plurals>
+    <string name="error_radar_image">Fehler beim Laden der Radarbilder</string>
+    <string name="error_radar_map">Fehler beim Laden der Radarkarte</string>
+    <string name="dialog_translation_text"><![CDATA[QuickWeather verwendet <a href=https://weblate.org/>Weblate</a> für Übersetzungen. Wenn du mithelfen möchtest, QuickWeather in eine dir bekannte Sprache zu übersetzen, beteilige dich am <a href=https://hosted.weblate.org/projects/quickweather/>Weblate-Projekt</a>.]]></string>
+    <string name="openmeteo_thunderstormlighthail">Gewitter mit leichtem Hagel</string>
+    <string name="openmeteo_moderaterainshower">Mäßige Regenschauer</string>
+    <string name="openmeteo_heavyrain">Starker Regen</string>
+    <string name="openmeteo_fog">Nebel</string>
+    <string name="openmeteo_mainlyclear">Überwiegend klar</string>
+    <string name="openmeteo_lightfreezingdrizzle">Leichter gefrierender Nieselregen</string>
+    <string name="openmeteo_moderatedrizzle">Mäßiger Nieselregen</string>
+    <string name="openmeteo_snowgrains">Schneegriesel</string>
+    <string name="radar_quality_low">Niedrig</string>
+    <string name="advanced_title">Erweiterte Einstellungen</string>
+    <string name="openmeteo_lightrainshower">Leichte Regenschauer</string>
+    <string name="openmeteo_moderatesnow">Mäßiger Schneefall</string>
+    <string name="openmeteo_lightsnowshower">Leichte Schneeschauer</string>
+    <string name="advanced_language_text">Sprache</string>
+    <string name="openmeteo_heavyrainshower">Starke Regenschauer</string>
+    <string name="openmeteo_heavysnow">Starker Schneefall</string>
+    <string name="openmeteo_heavysnowshower">Starke Schneeschauer</string>
+    <string name="dialog_locale_title">Sprache auswählen</string>
+    <string name="openmeteo_lightrain">Leichter Regen</string>
+    <string name="openmeteo_lightdrizzle">Leichter Nieselregen</string>
+    <string name="text_invalid_api_key_or_instance">API-Schlüssel oder Instanz ungültig</string>
+    <string name="openmeteo_lightfreezingrain">Leichter gefrierender Regen</string>
+    <string name="onboarding_provider_button_testconnection">Verbindung testen</string>
+    <string name="openmeteo_lightsnow">Leichter Schneefall</string>
+    <string name="openmeteo_moderatefreezingdrizzle">Mäßiger gefrierender Nieselregen</string>
+    <string name="onboarding_provider_openmeteo_instance_hint">Open-Meteo-Instanz (optional)</string>
+    <string name="onboarding_provider_openmeteo_text_welcome"><a href="https://open-meteo.com/">Open-Meteo</a> ist ein selbst zu hostender Free and Open Source Wetterdienst. Open-Meteo benötigt keinen API-Schlüssel, aber <a href="https://open-meteo.com/en/pricing">Open-Meteo-Abonnenten</a> können ihren API-Schlüssel verwenden, wenn sie Open-Meteo unterstützen möchten. Standardmäßig wird QuickWeather das primäre Open-Meteo-API verwenden, Nutzer können aber aus den u. g. auswählen, welche Open-Meteo -Instanz verwendet werden soll. Weitere Informationen über das Hosten einer eigenen Instanz im <a href="https://github.com/open-meteo/open-meteo">OpenMeteo GitHub repository</a>.</string>
+    <string name="onboarding_provider_openmeteo_apikey_hint">Open-Meteo-API-Schlüssel (optional)</string>
+    <string name="openmeteo_thunderstorm">Gewitter</string>
+    <string name="openmeteo_clearsky">Klarer Himmel</string>
+    <string name="onboarding_provider_title_click_action">Wetterdienst auswählen</string>
+    <string name="onboarding_provider_text_title">Wetterdienst</string>
+    <string name="openmeteo_thunderstormheavyhail">Gewitter mit starkem Hagel</string>
+    <string name="text_error">Fehler</string>
+    <string name="openmeteo_overcast">Bedeckt</string>
+    <string name="openmeteo_partlycloudy">Teilweise bewölkt</string>
+    <string name="advanced_radar_quality_text">Radar-\nBildqualität</string>
+    <string name="openmeteo_densedrizzle">Dichter Nieselregen</string>
+    <string name="radar_quality_high">Hoch</string>
+    <string name="onboarding_provider_openmeteo_text_warning">Achtung: Open-Meteo liefert momentan keine Wetterwarnungen. Sei vorsichtig.</string>
+    <string name="openmeteo_moderaterain">Mäßiger Regen</string>
+    <string name="openmeteo_heavyfreezingrain">Starker gefrierender Regen</string>
+    <string name="button_finish">FERTIG</string>
+    <string name="button_next">WEITER</string>
+    <string name="button_advanced">ERWEITERT</string>
+    <string name="openmeteo_depositingrimefog">Ablagerndes Raueis</string>
+    <string name="dialog_layout_tab_current">Aktuell</string>
+    <string name="dialog_layout_tab_forecast">Vorhersage</string>
+    <string name="weather_card_type_daily_forecast">Tägliche Vorhersage</string>
+    <string name="advanced_radar_theme">Radarfarbschema</string>
+    <string name="weather_card_type_main">Hauptwetter</string>
+    <string name="weather_card_type_radar">Radar</string>
+    <string name="dialog_attribution_title">Zuschreibung</string>
+    <string name="weather_card_type_graph">Diagramm</string>
+    <string name="weather_card_type_hourly_forecast">3-Stunden-Vorhersage</string>
+    <string name="dialog_legend_title">Legende</string>
+    <string name="weather_card_type_alert">Warnungen</string>
+    <string name="dialog_button_translate">Übersetzen</string>
+    <string name="format_speed_fts">%1$.1f ft/s %2$s</string>
+    <string name="format_speed_fts_accessibility">%1$.1f Fuß pro Sekunde %2$s</string>
+    <string name="format_speed_bft_accessibility">%1$.0f Beaufort %2$s</string>
+    <string name="weather_card_type_sun_moon">Sonne und Mond</string>
+    <string name="format_speed_bft">%1$.0f Beaufort %2$s</string>
+    <string name="advanced_translation">Übersetzung</string>
+    <string name="card_sunmoon_desc">%1$s, Sonnenaufgang wird um %2$s sein und Sonnenuntergang um %3$s. Mondaufgang wird um %4$s sein und Monduntergang um %5$s. Die Mondphase ist %6$s</string>
+    <string name="label_sunmoon_action">Zwischen Sonne und Mond wechseln</string>
+    <string name="onboarding_ui_button_layout">Layout festlegen</string>
+    <string name="onboarding_ui_text_layout">Layout</string>
+    <string name="advanced_weather_details">Wetterdaten</string>
+    <string name="advanced_weather_details_expanded">Erweitert</string>
+    <string name="advanced_weather_details_minimized">Minimiert</string>
+    <string name="advanced_translation_lt_instance">LibreTranslate-Instanz</string>
+    <string name="advanced_translation_lt_api_key">LibreTranslate API-Schlüssel</string>
+    <string name="dialog_radar_theme_title">Design auswählen</string>
+    <string name="error_translation_unsupported">Nicht unterstützte Übersetzung: %1$s in %2$s</string>
+    <string name="error_malformed_data">Server lieferte fehlerhafte Daten: %1$s</string>
+    <string name="error_unknown">Unbekannter Fehler</string>
+    <string name="error_api_test_required">Bitte API-Schlüssel und Instanz testen</string>
+    <string name="advanced_translation_lt_description">Wetterwarnungen können mit <a href="https://libretranslate.com/">LibreTranslate</a> übersetzt werden. LibreTranslate ist ein Open-Source-Dienst für automatische Übersetzungen. Das dazugehörige <a href="https://github.com/LibreTranslate/LibreTranslate">GitHub repository</a> gibt Auskunft darüber, wie man den Dienst betreibt. Als Alternative können Anwender einen API-Schlüssel für die Nutzung der Standardinstanz erwerben.</string>
+    <string name="error_translation_language_unsupported">Nicht unterstützte Sprache: %1$s</string>
+    <string name="error_server_result">Server lieferte Fehler: %1$s</string>
+    <string name="error_server_connection">Keine Verbindung zum Server: %1$s</string>
+    <string name="text_direction_east">Osten</string>
+    <string name="text_direction_abbreviation_west">W</string>
+    <string name="text_direction_west">Westen</string>
+    <string name="text_direction_abbreviation_north">N</string>
+    <string name="text_direction_abbreviation_east">O</string>
+    <string name="text_direction_abbreviation_south">S</string>
+    <string name="text_moon_phase_new">Neumond</string>
+    <string name="text_direction_spacer">" "</string>
+    <string name="text_moon_phase_waxingcrescent">Zunehmender Halbmond</string>
+    <string name="text_moon_phase_firstquarter">Mond im ersten Viertel</string>
+    <string name="text_moon_phase_waxinggibbous">Zunehmender Dreiviertelmond</string>
+    <string name="text_moon_phase_lastquarter">Mond im letzten Viertel</string>
+    <string name="text_direction_north">Norden</string>
+    <string name="text_direction_south">Süden</string>
+    <string name="text_moon_phase_waninggibbous">Abnehmender Dreiviertelmond</string>
+    <string name="text_moon_phase_full">Vollmond</string>
+    <string name="text_moon_phase_waningcrescent">Abnehmender Halbmond</string>
+    <string name="format_distance_km">%1$.1f km</string>
+    <string name="format_distance_km_accessibility">%1$.1f Kilometer</string>
+    <string name="format_distance_mi">%1$.1f mi</string>
+    <string name="format_distance_mi_accessibility">%1$.1f Meilen</string>
+    <string name="format_distance_nmi">%1$.1f sm</string>
+    <string name="format_distance_nmi_accessibility">%1$.1f Seemeilen</string>
+    <string name="error_network">Netzwerkfehler</string>
+    <string name="snackbar_battery_optimization">Bitte deaktiviere die Akkuoptimierung, um sicherzustellen, dass der Hintergrundprozess ordnungsgemäß ausgeführt werden kann</string>
+    <string name="dialog_batteryoptimization_title">Akkuoptimierung</string>
+    <string name="dialog_batteryoptimization_text">QuickWeather benötigt einen Hintergrunddienst, um Wetterdaten abzurufen. Dieser Dienst kann aufgrund der Akkuoptimierung verzögert oder unterbrochen werden. Bitte deaktiviere die Akkuoptimierung für QuickWeather.</string>
+    <string name="notification_obtainingweather">Beziehe Wetterdaten…</string>
+    <string name="error_url_encoding">URL-Codierungsfehler</string>
+</resources>

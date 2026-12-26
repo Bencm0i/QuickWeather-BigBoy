@@ -1,0 +1,13 @@
+QuickWeather jest naprawdę szybki.
+Wystarczy otworzyć aplikację aby zobaczyć aktualną pogodę. Nie ma ekranu ładowania ani czasu oczekiwania. Pogoda jest dostarczana bez zbędnych śmieci, tylko czyste i jasne informacje.
+Do bocznego menu możesz dodać tyle lokalizacji, ile chcesz, aby mieć dostęp do pogody z każdego miejsca za jednym kliknieciem. QuickWeather może nawet określić Twoją aktualną lokalizację, jeśli na to pozwolisz (informacje o lokalizacji nie są gromadzone).
+QuickWeather jest zawsze bezpłatny (bez IAP i reklam) i zawsze ma i będzie miał otwarte oprogramowanie.
+Oto co otrzymujesz
+<ul><li>Radar pełnoekranowy</li><li>Aktualna pogoda, temperature odczuwalna jak i zwykłą, opady, prędkość wiatru, wilgotność, ciśnienie, punkt rosy, oraz widoczność</li><li>Aktualna i prognozowana temperatura oraz wykres opadów</li><li>Powiadomienia o aktualnej pogodzie</li><li>Powiadomienia o alertach pogodowych</li><li>Godzinowa temperatura i opady (48 godzin)</li><li>3-godzinna temperatura i opady ,Opady (5 dni)</li><li>Dzienna prognoza pogody oraz wysokie i niskie temperatury (7 dni)</li><li>Dzienny indeks UV</li>
+
+QuickWeather jest obsługiwany przez <a href="https://openweathermap.org/">OpenWeatherMap.org</a> lub <a href="https://open-meteo.com/">Open-Meteo</a>.
+<ul><li>Jeśli korzystasz z OpenWeatherMap, QuickWeather wymaga do działania aktywnego klucza API z subskrypcją OneCall. Jeśli go nie masz, możesz zarejestrować się, aby uzyskać bezpłatny klucz API <a href="https://home.openweathermap.org/subscriptions/unauth_subscribe/onecall_30/base">tutaj</a>.</li> <li>Jeśli korzystasz z Open-Meteo, QuickWeather nie wymaga klucza API.</li></ul>
+
+Wymagane uprawnienia <ul><li><b>Internet</b> — wymagane do połączenia z Internetem i pobrania informacji o pogodzie</li></ul>
+Opcjonalne uprawnienia
+<ul><li><b>Lokalizacja</b> — wymagana do pobrania bieżącej lokalizacji użytkownika, jeśli jest to wymagane.</li><li><b>Lokalizacja w tle</b> — wymagana do pobrania bieżącej lokalizacji użytkownika przez powiadomienia o pogodzie oraz dla alertów, jeśli są wymagane</li><li><b>Autostart</b> — wymagane jeżeli chcemy aby aplikacja się uruchamiała wraz z uruchomieniem telefonu</li></ul>

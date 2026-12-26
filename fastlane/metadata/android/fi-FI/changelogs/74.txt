@@ -1,0 +1,6 @@
+* Lisätty: mahdollisuus poistaa tutka käytöstä lisäasetuksissa
+* Kiinankielinen käännös Weblaten kautta (kiitettävää @Mr-Spade)
+* Hollannin käännös Weblaten kautta (kiitettävää arjan-s)
+* Portugalinkielinen käännös Weblaten kautta (kiitettävää @pedro-32)
+* Venäjänkielinen käännös Weblaten kautta (kiitettävää Andy Panda)
+* Espanjan käännös Webalten kautta (kiitettävää gallegonovato)

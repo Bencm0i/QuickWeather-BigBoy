@@ -1,0 +1,220 @@
+<!--
+  ~   Copyright 2019 - 2026 Tyler Williamson
+  ~
+  ~   This file is part of QuickWeather.
+  ~
+  ~   QuickWeather is free software: you can redistribute it and/or modify
+  ~   it under the terms of the GNU General Public License as published by
+  ~   the Free Software Foundation, either version 3 of the License, or
+  ~   (at your option) any later version.
+  ~
+  ~   QuickWeather is distributed in the hope that it will be useful,
+  ~   but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~   GNU General Public License for more details.
+  ~
+  ~   You should have received a copy of the GNU General Public License
+  ~   along with QuickWeather.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- TODO additional styles, more things with styles -->
+    <!-- TODO style parents -->
+    <!-- TODO font -->
+    <style name="QuickWeather" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/background_primary</item>
+        <item name="colorPrimaryDark">@color/background_primary_dark</item>
+        <item name="colorAccent">@color/color_accent</item>
+        <item name="android:navigationBarColor">@color/background_primary_dark</item>
+        <item name="android:statusBarColor">@color/background_primary_dark</item>
+        <item name="drawerArrowStyle">@style/QuickWeather.NavDrawer.Arrow</item>
+        <item name="navigationViewStyle">@style/QuickWeather.NavDrawer</item>
+        <item name="android:textAppearance">@style/TextAppearance.MaterialComponents.Body1</item>
+        <item name="android:textSize">@dimen/text_size_regular</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:textDirection">locale</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColorLink">@color/color_accent_text</item>
+        <item name="android:windowEnterTransition">@anim/slide_left_in</item>
+        <item name="android:windowExitTransition">@anim/slide_right_out</item>
+    </style>
+
+    <style name="QuickWeather.Icon">
+        <item name="tint">@color/text_primary_emphasis</item>
+    </style>
+
+    <style name="QuickWeather.Text" parent="Widget.MaterialComponents.TextView">
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="QuickWeather.Text.Large" parent="QuickWeather.Text">
+        <item name="android:textSize">@dimen/text_size_large</item>
+    </style>
+
+    <style name="QuickWeather.Text.Header" parent="QuickWeather.Text">
+        <item name="android:textSize">@dimen/text_size_xlarge</item>
+        <item name="android:textColor">@color/text_primary_emphasis</item>
+    </style>
+
+    <style name="QuickWeather.Text.Title" parent="QuickWeather.Text.Header">
+        <item name="android:paddingBottom">@dimen/margin_standard</item>
+        <item name="android:paddingTop">@dimen/margin_standard</item>
+    </style>
+
+    <style name="QuickWeather.Text.Dialog" parent="QuickWeather.Text">
+        <item name="android:scrollbars">vertical</item>
+        <item name="android:scrollbarThumbVertical">@color/color_accent</item>
+        <item name="android:scrollbarStyle">insideInset</item>
+        <item name="android:textColor">@color/text_primary_emphasis</item>
+        <item name="android:paddingStart">?dialogPreferredPadding</item>
+        <item name="android:paddingEnd">?dialogPreferredPadding</item>
+    </style>
+
+    <style name="QuickWeather.Text.RowHeader" parent="QuickWeather.Text">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textAlignment">center</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/text_primary_emphasis</item>
+    </style>
+
+    <style name="QuickWeather.Text.Forecast" parent="QuickWeather.Text.RowHeader">
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:gravity">start|center_vertical</item>
+    </style>
+
+    <style name="QuickWeather.NavDrawer" parent="Widget.MaterialComponents.NavigationView">
+        <item name="android:textSize">@dimen/text_size_smaller</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:background">@color/background_primary</item>
+        <item name="textAppearanceListItem">@style/QuickWeather.Text</item>
+        <item name="colorControlHighlight">@android:color/transparent</item>
+        <item name="itemIconTint">@color/navigation_item_text</item>
+        <item name="itemRippleColor">@color/color_accent</item>
+        <item name="itemShapeAppearance">@style/QuickWeather.NavDrawer.ItemBackground</item>
+        <item name="itemShapeFillColor">@color/navigation_item_background</item>
+        <item name="itemShapeInsetStart">0dp</item>
+        <item name="itemTextColor">@color/navigation_item_text</item>
+    </style>
+
+    <style name="QuickWeather.NavDrawer.Arrow" parent="Widget.AppCompat.DrawerArrowToggle">
+        <item name="spinBars">true</item>
+    </style>
+
+    <style name="QuickWeather.NavDrawer.ItemBackground">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">@dimen/margin_standard</item>
+        <item name="cornerSizeTopLeft">0dp</item>
+        <item name="cornerSizeTopRight">@dimen/margin_standard</item>
+    </style>
+
+    <style name="QuickWeather.Button">
+        <item name="android:textAppearance">@style/TextAppearance.MaterialComponents.Button</item>
+        <item name="android:padding">8dp</item>
+        <item name="android:textSize">@dimen/text_size_smaller</item>
+        <item name="android:backgroundTint">@color/button_background</item>
+        <item name="android:textColor">@color/button_text</item>
+        <item name="android:textAlignment">gravity</item>
+        <item name="rippleColor">@color/color_white_regular</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">0dp</item>
+        <item name="iconTint">@color/button_text</item>
+        <item name="android:minHeight">0dp</item>
+    </style>
+
+    <style name="QuickWeather.OutlinedButton" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:textAppearance">@style/TextAppearance.MaterialComponents.Button</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:textSize">@dimen/text_size_smaller</item>
+        <item name="android:backgroundTint">@color/recyclerview_background</item>
+        <item name="android:textColor">@color/button_text</item>
+        <item name="android:textAlignment">gravity</item>
+        <item name="rippleColor">@color/color_white_regular</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">0dp</item>
+        <item name="iconTint">@color/text_primary_emphasis</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <style name="QuickWeather.Slider" parent="@style/Widget.MaterialComponents.Slider">
+        <item name="labelStyle">@style/QuickWeather.Slider.Label</item>
+    </style>
+
+    <style name="QuickWeather.Slider.Label" parent="@style/Widget.MaterialComponents.Tooltip">
+        <item name="android:padding">@dimen/margin_quarter</item>
+        <item name="android:textSize">@dimen/text_size_smaller</item>
+        <item name="android:textColor">@color/color_white_emphasis</item>
+    </style>
+
+    <style name="QuickWeather.TextInput">
+        <item name="android:lines">1</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:inputType">text</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:textDirection">locale</item>
+        <item name="android:textColor">@color/textinput_text</item>
+        <item name="android:textColorHighlight">@color/color_accent_text</item>
+        <item name="android:textCursorDrawable">@drawable/edittext_cursor</item>
+        <item name="android:importantForAutofill" tools:targetApi="o">no</item>
+    </style>
+
+    <style name="QuickWeather.TextInput.AutoComplete" parent="QuickWeather.TextInput">
+        <item name="android:paddingTop">@dimen/margin_standard</item>
+        <item name="android:paddingBottom">@dimen/margin_standard</item>
+        <item name="android:paddingStart">@dimen/margin_standard</item>
+    </style>
+
+    <!-- NOTE: helperText is required to prevent bug "Could not find View with ID ..." -->
+    <style name="QuickWeather.TextInput.Layout" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="errorTextColor">@color/color_red</item>
+        <item name="boxStrokeErrorColor">@color/color_red</item>
+        <item name="errorIconTint">@color/color_red</item>
+        <item name="hintTextColor">@color/textinput_text</item>
+        <item name="boxStrokeColor">@color/textinput_stroke</item>
+        <item name="errorIconDrawable">@drawable/ic_error_outline_white_24dp</item>
+        <item name="helperText">" "</item>
+    </style>
+
+    <style name="QuickWeather.ProgressIndicator" parent="Widget.MaterialComponents.LinearProgressIndicator">
+        <item name="android:indeterminate">true</item>
+        <item name="android:visibility">invisible</item>
+        <item name="hideAnimationBehavior">outward</item>
+        <item name="indicatorColor">@color/color_accent</item>
+        <item name="showAnimationBehavior">inward</item>
+        <item name="trackCornerRadius">2dp</item>
+    </style>
+
+    <style name="QuickWeather.Dialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="materialAlertDialogTitleTextStyle">@style/QuickWeather.Dialog.Title</item>
+        <item name="buttonBarPositiveButtonStyle">@style/QuickWeather.Dialog.Button</item>
+        <item name="buttonBarNegativeButtonStyle">@style/QuickWeather.Dialog.Button</item>
+        <item name="buttonBarNeutralButtonStyle">@style/QuickWeather.Dialog.Button</item>
+        <item name="alertDialogStyle">@style/QuickWeather.Dialog.Shape</item>
+    </style>
+
+    <style name="QuickWeather.Dialog.Shape" parent="MaterialAlertDialog.MaterialComponents">
+        <item name="shapeAppearance">@style/QuickWeather.Dialog.ShapeAppearance</item>
+    </style>
+
+    <style name="QuickWeather.Dialog.Title" parent="MaterialAlertDialog.MaterialComponents.Title.Text">
+        <item name="android:textSize">@dimen/text_size_large</item>
+        <item name="android:textColor">@color/text_primary_emphasis</item>
+    </style>
+
+    <style name="QuickWeather.Dialog.ShapeAppearance">
+        <item name="cornerSize">@dimen/margin_standard</item>
+    </style>
+
+    <style name="QuickWeather.Dialog.Button" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/color_accent_text</item>
+    </style>
+
+    <style name="QuickWeather.SplashScreen" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/background_primary</item>
+
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_round</item>
+
+        <item name="postSplashScreenTheme">@style/QuickWeather</item>
+    </style>
+</resources>

@@ -1,0 +1,10 @@
+* Möglichkeit hinzugefügt, die Reihenfolge der Wetterkarten zu ändern und/oder diese zu deaktivieren
+* Fehlerbehebung: Radarhöhe ändert sich im Querformat nicht
+* Fehlerbehebung: Anzeige der Tagesdaten für den achten Tag
+* Fehlerbehebung: Filterung von Nicht-Wetterwarnungen
+* Aktualisierung der polnischen Übersetzung über Weblate (Dank an @extrm1991)
+* Aktualisierung der niederländischen Übersetzung über Weblate (Dank an @arjan-s)
+* Aktualisierung der Tamazight-Übersetzung (Standardmarokkanisch) über Weblate (Dank an @zouhirdehbi)
+* Aktualisierung der baskischen Übersetzung über Weblate (Dank an Alexander Gabilondo)
+* Aktualisierung der hebräischen Übersetzung über Weblate (Dank an עקיבא בקנשטיין)
+* Aktualisierung der russischen Übersetzung über Weblate (Dank an gfbdrgng)

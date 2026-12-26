@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  ~   Copyright 2019 - 2026 Tyler Williamson
+  ~
+  ~   This file is part of QuickWeather.
+  ~
+  ~   QuickWeather is free software: you can redistribute it and/or modify
+  ~   it under the terms of the GNU General Public License as published by
+  ~   the Free Software Foundation, either version 3 of the License, or
+  ~   (at your option) any later version.
+  ~
+  ~   QuickWeather is distributed in the hope that it will be useful,
+  ~   but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~   GNU General Public License for more details.
+  ~
+  ~   You should have received a copy of the GNU General Public License
+  ~   along with QuickWeather.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="onboarding_ui_button_auto">Авто</string>
+    <string name="format_separator">", "</string>
+    <string name="format_precipitation_end" tools:ignore="PluralsCandidate">%1$s закончится через %2$d мин</string>
+    <string name="format_dewpoint">%s Точка росы</string>
+    <string name="weather_precip_mix">Смешанный</string>
+    <string name="onboarding_welcome_text_thanks_paragraph">QuickWeather возможен благодаря:
+\n • <a href="https://openweathermap.org/">OpenWeatherMap</a> и <a href="https://open-meteo.com/">Open-Meteo</a>
+\n • <a href="https://github.com/amitjakhu/dripicons-weather">Dripicons - Weather</a> by Amit Jakhu
+\n • <a href="https://www.rainviewer.com/">RainViewer</a>
+\n • <a href="https://github.com/woxblom/DragListView">ListDragView</a> (<a href="https://github.com/woxblom/DragListView/blob/master/LICENSE">лицензия</a>) by Magnus Woxblom</string>
+    <string name="dialog_location_denied">QuickWeather требуется разрешения \"Местоположение\", чтобы определить ваше текущее местоположение и предоставить погоду</string>
+    <string name="dialog_button_close">Закрыть</string>
+    <string name="error_connecting_api">Ошибка подключения к API</string>
+    <string name="onboarding_units_button_fahrenheit">Фаренгейта</string>
+    <string name="onboarding_location_button_clear_desc">Очистить</string>
+    <string name="onboarding_notif_text_title">Уведомления</string>
+    <string name="text_privacy_policy"><a href="https://tylerwilliamson.github.io/QuickWeather/PrivacyPolicy">Политика конфиденциальности</a></string>
+    <string name="text_invalid_api_key">Неверный API ключ</string>
+    <string name="text_report_a_bug">Сообщить об ошибке</string>
+    <string name="onboarding_location_text_title">Местоположения</string>
+    <string name="icon_weather_desc">Текущая погода</string>
+    <string name="onboarding_ext_text_title">Расширения</string>
+    <string name="onboarding_button_enabled">Включено</string>
+    <string name="format_forecast_temp">%1$s / %2$s</string>
+    <string name="text_open">Открыть</string>
+    <string name="channel_errors_name">Погодные ошибки</string>
+    <string name="onboarding_provider_button_testapi">Тестовый API ключ</string>
+    <string name="error_connecting_geocoder">Ошибка подключения к GeoCoder</string>
+    <string name="onboarding_notif_text_weather">Текущая
+\nПогода</string>
+    <string name="onboarding_location_button_edit_desc">Редактировать</string>
+    <string name="text_check_for_updates">Проверить обновления</string>
+    <string name="error_gps_disabled">Текущее местоположение недоступно, потому что GPS отключен</string>
+    <string name="onboarding_welcome_text_thanks">Особые благодарности</string>
+    <string name="text_no_location">Не выбрано место</string>
+    <string name="channel_alerts_description">Предупреждения о неблагоприятных погодных условиях от вашего правительства</string>
+    <string name="channel_persistent_name">Текущая погода</string>
+    <string name="weather_desc_breezy">Ветренно</string>
+    <string name="onboarding_welcome_text_policies_paragraph">• QuickWeather это бесплатное ПО под лицензией <a href="https://www.gnu.org/licenses/">GNU General Public License</a>
+\n • Посмотрите <a href="https://tylerwilliamson.github.io/QuickWeather/PrivacyPolicy">Политика конфиденциальности</a></string>
+    <string name="format_feelslike">Чувствуется как %s</string>
+    <string name="text_invalid_api_key_or_instance">Неверный API ключ или экземпляр</string>
+    <string name="onboarding_location_button_current_location">Текущее местоположение</string>
+    <string name="onboarding_provider_button_testconnection">Проверка подключения</string>
+    <string name="text_required">Обязательно</string>
+    <string name="text_no_new_version">Вы используете последнюю версию</string>
+    <string name="onboarding_units_text_title">Единицы измерения</string>
+    <string name="text_settings">Настройки</string>
+    <string name="dialog_location_denied_title">Требуется разрешение на поиск местонахождение</string>
+    <string name="text_locations">Места</string>
+    <string name="onboarding_button_disabled">Выключено</string>
+    <string name="dialog_location_disclosure_title">Раскрытие местоположения</string>
+    <string name="error_unexpected_api_result">Неожиданный результат работы API</string>
+    <string name="onboarding_provider_openmeteo_instance_hint">Open-Meteo Instance (не обязательно)</string>
+    <string name="onboarding_welcome_text_paragraph">Спасибо за установку моего приложения! QuickWeather бесплатное и Open Source приложение и доступно только в <a href="https://play.google.com/store/apps/details?id=com.ominous.quickweather">Google Play</a>, <a href="https://f-droid.org/en/packages/com.ominous.quickweather/">F-Droid</a>, и моем <a href="https://github.com/TylerWilliamson/QuickWeather/releases">GitHub</a>. если вы установили это приложение из другого источника, пожалуйста удалите его и установите из Play Store, F-Droid, или GitHub версию.</string>
+    <string name="weather_desc_dry">Сухо</string>
+    <string name="channel_errors_description">Ошибки, возникшие при получении погоды</string>
+    <string name="onboarding_ui_button_light">Светлая</string>
+    <string name="weather_desc_humid">Влажно</string>
+    <string name="onboarding_provider_openmeteo_apikey_hint">Open-Meteo API Ключ (не обязательно)</string>
+    <string name="format_visibility">%s Видимость</string>
+    <string name="format_alert">Активен до %1$s</string>
+    <string name="onboarding_units_button_celsius">Цельсия</string>
+    <string name="error_obtaining_weather">Ошибка получения информации о погоде</string>
+    <string name="text_error_getting_release">ошибка при поиске новой версии</string>
+    <string name="onboarding_location_drag_anchor_desc">Drag Anchor</string>
+    <string name="dialog_location_disclosure">QuickWeather собирает данные о местоположении, чтобы определить ваше текущее местоположение. Эти данные не покидают ваше устройство. Если вы также включите функцию постоянного уведомления о погоде или оповещения о погоде, QuickWeather будет получать данные о вашем местоположении в фоновом режиме, даже когда приложение закрыто или не используется.</string>
+    <string name="onboarding_units_text_wind_speed">Скорость ветра</string>
+    <string name="onboarding_provider_title_click_action">Выберите провайдера погоды</string>
+    <string name="icon_alert_desc">Предупреждение</string>
+    <string name="icon_my_location_desc">Мое местоположение</string>
+    <string name="snackbar_no_location_permission">Пожалуйста, включите разрешение \"Местоположение\", для использования функции \"Мое местоположение\"</string>
+    <string name="text_new_version_available">Доступна новая версия!</string>
+    <string name="text_current_location">Мое местоположение</string>
+    <string name="onboarding_ui_text_theme">Тема</string>
+    <string name="text_accept">Принять</string>
+    <string name="onboarding_provider_owm_edittext_hint">OpenWeatherMap API ключ</string>
+    <string name="text_error">Ошибка</string>
+    <string name="format_forecast_title">%1$s - %2$s</string>
+    <string name="text_invalid_subscription">QuickWeather требует наличия подписки \"One Call by Call\"</string>
+    <string name="snackbar_background_location_notifications">Включите фоновое определение местоположения, для получения уведомлений текущего местоположения</string>
+    <string name="text_error_new_version">Ошибка при проверке новой версии</string>
+    <string name="text_whats_new">Что нового\?</string>
+    <string name="format_humidity">%s Влажность</string>
+    <string name="channel_alerts_name">Оповещения о погоде</string>
+    <string name="onboarding_units_text_temperature">Температура</string>
+    <string name="channel_persistent_description">Постоянное уведомление, которое показывает текущую погоду</string>
+    <string name="weather_precip_rain">Дождь</string>
+    <string name="format_precipitation_chance">%1$s вероятность %2$s</string>
+    <string name="onboarding_welcome_text_policies">Политика</string>
+    <string name="weather_desc_strongwinds">Сильный ветер</string>
+    <string name="onboarding_notif_text_alerts">Погода
+\nПредупреждение</string>
+    <string name="onboarding_welcome_text_title">Добро пожаловать</string>
+    <string name="snackbar_obtaining_location">Получение текущего местоположения…</string>
+    <string name="text_unknown">Неизвестно</string>
+    <string name="onboarding_location_button_other_location">Другие местоположения</string>
+    <string name="weather_precip_snow">Снег</string>
+    <string name="forecast_desc">Прогноз погоды</string>
+    <string name="format_pressure">%1$d ГПа</string>
+    <string name="onboarding_provider_openmeteo_text_warning">Внимание: Open-Meteo в настоящее время не оповещает о погоде. Пожалуйста, будьте осторожны.</string>
+    <string name="dialog_background_location_title">Включить фоновый поиск местоположения</string>
+    <string name="dialog_button_manual">Руководство</string>
+    <string name="snackbar_notification_permission">Начиная с Android 13, QuickWeather необходимо разрешение для показа уведомлений</string>
+    <string name="text_decline">Отклонить</string>
+    <string name="onboarding_ui_button_dark">Темная</string>
+    <string name="format_precipitation_start" tools:ignore="PluralsCandidate">%1$s через %2$d мин</string>
+    <string name="snackbar_background_location_gadgetbridge">Включите фоновое определение местоположения для Gadgetbridge о текущем местоположении</string>
+    <string name="text_today">Сегодня</string>
+    <string name="format_forecast_desc">Прогноз на %1$s: %2$s, Наивысшая Дневная Температура %3$s, и Нижняя Дневная Температура %4$s. %5$s. ветер %6$s. влажность %7$s. давление %8$s. точка росы %9$s. %10$s.</string>
+    <string name="openmeteo_thunderstormlighthail">Гроза с небольшим градом</string>
+    <string name="openmeteo_moderaterainshower">Средний ливень</string>
+    <string name="openmeteo_heavyrain">Ливень</string>
+    <string name="openmeteo_fog">Туман</string>
+    <string name="dialog_edit_location_longitude">Долгота</string>
+    <string name="button_advanced">Дополнительно</string>
+    <string name="openmeteo_mainlyclear">Местами облачно</string>
+    <string name="openmeteo_lightfreezingdrizzle">Моросящий дождь небольшой интенсивности</string>
+    <string name="onboarding_provider_owm_onecall_text_welcome">Вам нужен API ключ от OpenWeatherMap, с подпиской OneCall API. Если у вас её нет, вы можете зарегистрироваться для получения бесплатного API ключа <a href="https://home.openweathermap.org/subscriptions/unauth_subscribe/onecall_30/base">здесь</a>. Новому API ключу для активации и готовности к использованию может потребоваться до нескольких часов.</string>
+    <string name="openmeteo_moderatedrizzle">Моросящий дождь</string>
+    <string name="openmeteo_snowgrains">Хлопья снега</string>
+    <string name="dialog_translation_title">Перевод</string>
+    <string name="radar_quality_low">Низкий</string>
+    <string name="advanced_title">Дополнительные настройки</string>
+    <string name="openmeteo_lightrainshower">Легкий ливень</string>
+    <string name="openmeteo_moderatesnow">Местами снег</string>
+    <string name="card_graph_desc">График температуры и вероятности дождя на 24 часа</string>
+    <string name="openmeteo_lightsnowshower">Легкий дождь со снегом</string>
+    <string name="dialog_edit_location_name">Название места</string>
+    <string name="text_invalid_value">Недопустимое значение</string>
+    <string name="format_speed_ms">%1$.1f м/с %2$s</string>
+    <string name="advanced_language_text">Язык</string>
+    <string name="dialog_background_location">Чтобы включить фоновый доступ к местоположению, выполните следующие действия:
+\n
+\n1. Откройте настройки QuickWeather
+\n2. Перейдите к пункту \"%1$s\"
+\n3. Выберите \"%2$s\"
+\n4. Далее выберите \"%3$s\"
+\n5. Если включено, отключить \"%4$s\"</string>
+    <string name="openmeteo_heavyrainshower">Сильный ливень</string>
+    <string name="label_location_edit_action">Изменить местоположение</string>
+    <string name="error_null_response">Получен нулевой ответ</string>
+    <string name="format_speed_kn">%1$.1f кн %2$s</string>
+    <string name="format_uvi">%.1f индекс УФ</string>
+    <string name="openmeteo_heavysnow">Сильный снегопад</string>
+    <string name="openmeteo_heavysnowshower">Сильный дождь со снегом</string>
+    <string name="card_radar_desc">Текущий радар</string>
+    <string name="dialog_locale_title">Выберите язык</string>
+    <string name="format_speed_kmh_accessibility">%1$.1f километров в час %2$s</string>
+    <string name="error_creating_result">Ошибка при создании результата объекта</string>
+    <string name="openmeteo_lightrain">Небольшой дождь</string>
+    <string name="openmeteo_lightdrizzle">Небольшой моросящий дождь</string>
+    <string name="openmeteo_lightfreezingrain">Легкой интенсивности ледяной дождь</string>
+    <string name="format_speed_kn_accessibility">%1$.1f узлов %2$s</string>
+    <string name="format_label_open">Открыть %1$s</string>
+    <string name="format_speed_mph_accessibility">%1$.1f Миль в час %2$s</string>
+    <string name="openmeteo_lightsnow">Легкий снег</string>
+    <string name="button_finish">Финиш</string>
+    <string name="openmeteo_moderatefreezingdrizzle">Моросящий дождь средней интенсивности</string>
+    <plurals name="format_notification_bigtitle">
+        <item quantity="one">%1$d Погодное предупреждение</item>
+        <item quantity="few">%1$d Погодных предупреждения</item>
+        <item quantity="many">%1$d Погодных предупреждений</item>
+        <item quantity="other">%1$d Погодных предупреждений</item>
+    </plurals>
+    <string name="openmeteo_depositingrimefog">Изморозь</string>
+    <string name="error_radar_image">Ошибка при загрузке изображений радаров</string>
+    <string name="onboarding_location_map_desc">Карта</string>
+    <string name="onboarding_provider_openmeteo_text_welcome"><a href="https://open-meteo.com/">Open-Meteo</a> это бесплатный и открытый провайдер погоды с возможностью самостоятельного хостинга. Open-Meteo не требует ключа API, но <a href="https://open-meteo.com/en/pricing">Open-Meteo подписчики</a> могут использовать их APIключ, если они хотят поддержать Open-Meteo. По умолчанию, QuickWeather будет использовать основной Open-Meteo API, однако пользователи могут выбрать какой Open-Meteo инстанс использовать в дальнейшем. Смотрите <a href="https://github.com/open-meteo/open-meteo">OpenMeteo GitHub repository</a>на счет хостинга собственного инстанса.</string>
+    <string name="dialog_edit_location_title">Редкатировать местоположение</string>
+    <string name="format_temperature_fahrenheit">%1$s°F</string>
+    <string name="openmeteo_thunderstorm">Гроза</string>
+    <string name="drawer_open_desc">Открыть ящик</string>
+    <string name="format_forecast_detail_desc">Прогноз на %1$s: %2$s, Температура %3$s, с %4$s</string>
+    <string name="error_no_results">Нет результатов</string>
+    <string name="format_speed_mph">%1$.1f миль/ч %2$s</string>
+    <string name="openmeteo_clearsky">Ясно</string>
+    <string name="onboarding_ui_text_title">Интерфейс</string>
+    <string name="drawer_close_desc">Закрыть ящик</string>
+    <string name="format_precipitation_in">%1$.2f дм %2$s</string>
+    <string name="onboarding_provider_text_title">Поставщик погоды</string>
+    <string name="button_next">Далее</string>
+    <string name="onboarding_location_mylocation_desc">Мое местоположение</string>
+    <string name="format_speed_kmh">%1$.1f км/ч %2$s</string>
+    <string name="format_speed_ms_accessibility">%1$.1f метров в секунду %2$s</string>
+    <string name="format_precipitation_in_accessibility">%1$.2f дюймов %2$s</string>
+    <string name="dialog_map_title">Выберите местоположение</string>
+    <string name="openmeteo_thunderstormheavyhail">Гроза с сильным градом</string>
+    <string name="dialog_translation_text">QuickWeather использует &lt;a href=https://weblate.org/&gt;Weblate&lt;/a&gt; для перевода. Если вы ходите помочь с переводом QuickWeather на другие языки, которые вы знаете, пожалуйста сделайте это &lt;a href=https://hosted.weblate.org/projects/quickweather/&gt;Weblate project&lt;/a&gt;.</string>
+    <string name="dialog_edit_location_latitude">Широта</string>
+    <string name="openmeteo_overcast">Пасмурно</string>
+    <string name="dialog_search_location_title">Поиск по местоположению</string>
+    <string name="error_null_location">Не удалось определить местоположение</string>
+    <string name="openmeteo_partlycloudy">Облачно</string>
+    <string name="advanced_radar_quality_text">Качество изображения радара</string>
+    <string name="format_current_forecast_desc">Прогноз на %1$s: %2$s, Максимальная Дневная Температура %3$s, и Минимальная Дневная Температура %4$s</string>
+    <string name="error_radar_map">Ошибка при загрузке карты радара</string>
+    <string name="openmeteo_densedrizzle">Плотная морось</string>
+    <string name="format_current_desc">В настоящее время %1$s, с %2$s. %3$s. %4$s. ветер %5$s. влажность %6$s. давление %7$s. точка росы %8$s. %9$s. %10$s</string>
+    <string name="label_location_choose_action">Выберать местоположение</string>
+    <string name="radar_quality_high">Высокий</string>
+    <string name="label_location_remove_action">Убрать местоположение из списка</string>
+    <string name="format_alert_desc">Предупреждение, %1$s, %2$s</string>
+    <string name="format_precipitation_mm">%1$.2f мм %2$s</string>
+    <string name="format_precipitation_mm_accessibility">%1$.2f миллиметров %2$s</string>
+    <string name="openmeteo_moderaterain">Местами дождь</string>
+    <string name="openmeteo_heavyfreezingrain">Сильный интенсивности ледяной дождь</string>
+    <string name="format_temperature_celsius">%1$s°С</string>
+    <string name="dialog_legend_title">Легенда</string>
+    <string name="dialog_attribution_title">Атрибуция</string>
+    <string name="advanced_radar_theme">Тема Радар</string>
+    <string name="dialog_layout_tab_current">Сейчас</string>
+    <string name="dialog_layout_tab_forecast">Прогноз</string>
+    <string name="weather_card_type_alert">Предупреждения</string>
+    <string name="weather_card_type_hourly_forecast">Трёхчасовой прогноз</string>
+    <string name="weather_card_type_radar">Радар</string>
+    <string name="weather_card_type_graph">График</string>
+    <string name="weather_card_type_daily_forecast">Ежедневный прогноз</string>
+    <string name="advanced_weather_details">Подробная информация о погоде</string>
+    <string name="advanced_weather_details_minimized">Минимизированный</string>
+    <string name="weather_card_type_main">Основная погода</string>
+    <string name="dialog_button_translate">Перевести</string>
+    <string name="card_sunmoon_desc">%1$s, восход солнца будет в %2$s, а закат в %3$s. Восход луны будет в %4$s, а закат в %5$s. Фаза луны - %6$s</string>
+    <string name="label_sunmoon_action">переключить солнце и луну</string>
+    <string name="format_speed_fts">%1$.1f фут/сек %2$s</string>
+    <string name="format_speed_fts_accessibility">%1$.1f футы в секунду %2$s</string>
+    <string name="format_speed_bft_accessibility">%1$.0f Бофорт %2$s</string>
+    <string name="advanced_translation_lt_instance">Инстанс LibreTranslate</string>
+    <string name="advanced_translation">Перевод</string>
+    <string name="advanced_weather_details_expanded">Расширенный</string>
+    <string name="advanced_translation_lt_api_key">Ключ API LibreTranslate</string>
+    <string name="weather_card_type_sun_moon">Солнце и Луна</string>
+    <string name="dialog_radar_theme_title">Выберете тему</string>
+    <string name="error_translation_unsupported">Неподдерживаемый перевод: %1$s в %2$s</string>
+    <string name="error_translation_language_unsupported">Неподдерживаемый язык: %1$s</string>
+    <string name="error_server_result">Сервер вернул ошибку: %1$s</string>
+    <string name="error_server_connection">Невозможно подключиться к серверу: %1$s</string>
+    <string name="error_unknown">Неизвестная ошибка</string>
+    <string name="error_api_test_required">Пожалуйста, проверьте ключ API и инстанс</string>
+    <string name="advanced_translation_lt_description">Погодные оповещения можно переводить с помощью <a href="https://libretranslate.com/">LibreTranslate</a>. LibreTranslate - это служба машинного перевода с открытым исходным кодом. Инструкции по запуску службы см. в их <a href="https://github.com/LibreTranslate/LibreTranslate">репозитории GitHub</a>. Кроме того, пользователи могут приобрести ключ API для использования с их инстансом по умолчанию.</string>
+    <string name="error_malformed_data">Сервер вернул неверные данные: %1$s</string>
+    <string name="onboarding_ui_text_layout">Макет</string>
+    <string name="onboarding_ui_button_layout">Установить макет</string>
+</resources>

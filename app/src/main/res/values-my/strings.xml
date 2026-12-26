@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~   Copyright 2019 - 2026 Tyler Williamson
+  ~
+  ~   This file is part of QuickWeather.
+  ~
+  ~   QuickWeather is free software: you can redistribute it and/or modify
+  ~   it under the terms of the GNU General Public License as published by
+  ~   the Free Software Foundation, either version 3 of the License, or
+  ~   (at your option) any later version.
+  ~
+  ~   QuickWeather is distributed in the hope that it will be useful,
+  ~   but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~   GNU General Public License for more details.
+  ~
+  ~   You should have received a copy of the GNU General Public License
+  ~   along with QuickWeather.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="format_uvi">UV ညွှန်းကိန်း</string>
+    <string name="format_feelslike">ခံစားရခြင်း</string>
+    <string name="format_visibility">မြင်စွမ်းနိုင်မှု</string>
+    <string name="format_dewpoint">နှင်းရည်အမှတ်</string>
+    <string name="format_humidity">စိုထိုင်းမှု</string>
+    <string name="format_alert">တက်ကြွသည်အထိ</string>
+    <string name="format_precipitation_chance">ဖြစ်နိုင်ခြေ</string>
+    <string name="format_precipitation_start" tools:ignore="PluralsCandidate">မိနစ်ပိုင်းအတွင်း</string>
+    <string name="format_precipitation_end" tools:ignore="PluralsCandidate">မိနစ်ပိုင်းအတွင်း ပြီးဆုံးမည်</string>
+    <string name="icon_weather_desc">ယခု ရာသီဥတု</string>
+    <string name="icon_alert_desc">သတိပေးချက်</string>
+    <string name="icon_my_location_desc">ငါ့ နေရာ</string>
+    <string name="forecast_desc">ကြိုတင်ခန့်မှန်းချက်</string>
+    <string name="text_current_location">ငါ့ နေရာ</string>
+    <string name="text_settings">ချိန်ညှိ</string>
+    <string name="text_locations">နေရာများ</string>
+    <string name="text_no_location">နေရာ မရွေးသေးပါ</string>
+    <string name="text_today">ယနေ့</string>
+    <string name="text_invalid_api_key">အသက်မရှိ API key</string>
+    <string name="text_invalid_api_key_or_instance">အသက်မရှိ API key (သို့) ဥပမာ</string>
+    <string name="text_required">လိုအပ်သည်</string>
+    <string name="text_accept">လက္ခံသည်</string>
+    <string name="text_decline">ပါယ်ချသည်</string>
+    <string name="text_unknown">မသိသော အရာ</string>
+    <string name="text_open">ဖွင့်ထား</string>
+    <string name="text_check_for_updates">အသစ်ကို စုံစမ်း</string>
+    <string name="text_whats_new">ဘာအသစ်လဲ</string>
+    <string name="text_report_a_bug">bug ကိုသတင်းပို့ပါ</string>
+    <string name="text_no_new_version">သင့်ဟာသည် အသစ်ဖြစ်၏</string>
+    <string name="text_new_version_available">အသစ် ရယူနိုင်သည်</string>
+    <string name="text_error">မှားယွင်း</string>
+    <string name="text_error_new_version">အသစ် စုံစမ်းရာတွင်မှားယွင်း</string>
+    <string name="text_error_getting_release">ထုတ်လွှတ်မှု ရှာရန်တွင် မှားယွင်း</string>
+    <string name="onboarding_welcome_text_title">ကြိုဆိုပါ၏</string>
+    <string name="onboarding_welcome_text_paragraph">ဗမာစာ</string>
+    <string name="onboarding_location_button_other_location">အခြား နေရာများ</string>
+    <string name="onboarding_location_button_current_location">ဒီနေရာ</string>
+    <string name="onboarding_location_button_edit_desc">ပြင်ဆင်ပါ</string>
+    <string name="onboarding_location_button_clear_desc">ရှင်းပါ</string>
+    <string name="onboarding_location_drag_anchor_desc">ကျောက်ဆူးကို ဆွဲပါ</string>
+    <string name="onboarding_units_text_title">ယူနစ်မှား</string>
+    <string name="onboarding_units_text_temperature">အပူချိန်</string>
+    <string name="onboarding_units_text_wind_speed">လေတိုက်နှုန်း</string>
+    <string name="onboarding_ui_text_theme">အပြင်အဆင်</string>
+    <string name="onboarding_ui_text_layout">အပြင်အဆင်</string>
+    <string name="onboarding_ui_button_light">အလင်း</string>
+    <string name="onboarding_ui_button_dark">အမှောင်</string>
+    <string name="onboarding_ui_button_auto">အလိုအလျှောက်</string>
+    <string name="onboarding_ui_button_layout">ပြင်ဆင်မှု သတ်မှတ်</string>
+    <string name="onboarding_notif_text_title">နှိုးကြားချက်များ</string>
+    <string name="onboarding_notif_text_alerts">နှိုးဆော်ချက်များ</string>
+    <string name="onboarding_notif_text_weather">ယခုရာသီ ဥတု</string>
+    <string name="onboarding_button_enabled">လုပ်ဆောင်နိုင်</string>
+    <string name="onboarding_button_disabled">မလုပ်ဆောင်နိုင်ပါ</string>
+    <string name="onboarding_ext_text_title">ချဲ့ထွင်းချက်များ</string>
+    <string name="onboarding_provider_text_title">ရာသီဥတု ပေးဆောင်သူ</string>
+    <string name="onboarding_provider_title_click_action">ရာသီဥတု ပေးဆောင်သူကို ရွေးပါ</string>
+    <string name="onboarding_provider_button_testapi">API သော့ကို စမ်းပါ</string>
+    <string name="onboarding_provider_button_testconnection">ဆက်သွယ်မှုကို စမ်းပါ</string>
+    <string name="onboarding_location_mylocation_desc">ငါ့ နေရာ</string>
+    <string name="onboarding_location_map_desc">မြေပုံ</string>
+    <string name="error_gps_disabled">GPS ပိတ်ထားလို့ ငါ့ နေရာ ရှာမရပါ</string>
+    <string name="error_unexpected_api_result">မမျှော်လင့်သော API ပြန်ကြားမှု</string>
+    <string name="error_connecting_api">API ကို ဆက်သွယ်ရာ မှားယွင်း</string>
+    <string name="error_connecting_geocoder">Geocoder ကို ဆက်သွယ်ရာ မှားယွင်း</string>
+    <string name="error_obtaining_weather">ရာသီဥတု ရယူရတွင် မှားယွင်း</string>
+    <string name="error_network">ကွန်ယက် အမှား</string>
+    <string name="text_invalid_subscription">"ဒီ app က စာရင်းသွင်းခြင်းသည်  \"One Call by Call\""</string>
+    <string name="text_privacy_policy">ကိုယ်ရေးကိုယ်တာ မူဝါဒ</string>
+    <string name="onboarding_welcome_text_thanks">အထူးကျေးဇူးတင်</string>
+    <string name="onboarding_welcome_text_policies">မူဝါဒများ</string>
+    <string name="onboarding_location_text_title">နေရာများ</string>
+    <string name="onboarding_units_button_fahrenheit">ဖါရင်ဟိုက်</string>
+    <string name="onboarding_ui_text_title">UI</string>
+    <string name="onboarding_provider_owm_edittext_hint">OpenWeatherMap API Key</string>
+    <string name="onboarding_provider_openmeteo_apikey_hint">Open-Meteo API Key (optional)</string>
+    <string name="onboarding_provider_openmeteo_text_warning">သတိ။ Open-Meteo သည်ယခု ရာသီဆိုး မနှိုးဆော်ပါ။</string>
+    <string name="error_null_response">တုန့်ပြန်မှု ဗလာ ရရှိခဲ့သည်။</string>
+    <string name="error_null_location">နေရာ သတ်မှတ်မရ ဖြစ်နေ</string>
+    <string name="error_no_results">ရလဒ် မရှိပါ</string>
+    <string name="channel_alerts_description">သင့်အစိုးရဌာနမှ ရာသီဆိုး သတိပေး နှိုးဆော်ချက်များ</string>
+    <string name="channel_alerts_name">ရာသီ နှိုးဆော်မှုများ</string>
+    <string name="channel_persistent_description">ယခုရာသီကို ဆက်လျက် ပြသော အသိပေး</string>
+    <string name="channel_persistent_name">ယခုရာသီဥတု</string>
+    <string name="channel_errors_description">ရာသီ ရယူရာ မှားယွင်းမှု</string>
+</resources>

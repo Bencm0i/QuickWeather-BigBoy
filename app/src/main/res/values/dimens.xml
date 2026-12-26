@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~   Copyright 2019 - 2026 Tyler Williamson
+  ~
+  ~   This file is part of QuickWeather.
+  ~
+  ~   QuickWeather is free software: you can redistribute it and/or modify
+  ~   it under the terms of the GNU General Public License as published by
+  ~   the Free Software Foundation, either version 3 of the License, or
+  ~   (at your option) any later version.
+  ~
+  ~   QuickWeather is distributed in the hope that it will be useful,
+  ~   but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~   GNU General Public License for more details.
+  ~
+  ~   You should have received a copy of the GNU General Public License
+  ~   along with QuickWeather.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <dimen name="radar_height">240dp</dimen>
+    <dimen name="dialog_height_large">500dp</dimen>
+    <dimen name="graph_height">120dp</dimen>
+    <dimen name="graph_point_size">4dp</dimen>
+    <dimen name="elevation_standard">4dp</dimen>
+    <dimen name="detail_card_height">38sp</dimen>
+
+    <dimen name="design_snackbar_padding_vertical_2lines"
+        tools:override="true"
+        tools:keep="@dimen/design_snackbar_padding_vertical_2lines"
+        tools:ignore="PrivateResource">16dp</dimen>
+
+    <dimen name="sunmoon_size">16dp</dimen>
+</resources>
