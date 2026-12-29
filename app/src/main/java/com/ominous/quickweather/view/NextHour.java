@@ -15,12 +15,10 @@ import org.json.JSONObject;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.net.URLEncoder;
+import java.text.Normalizer;
 import java.text.SimpleDateFormat;
-import java.util.Date;
 import java.util.Locale;
 import java.util.Scanner;
-import java.util.TimeZone;
 
 public final class NextHour {
     private static final double GUST_ALERT_KMH = 60;
@@ -132,42 +130,80 @@ public final class NextHour {
         }
     }
 
-    // null outside France
+    // null outside France. Source: Meteo-France warnings as relayed by MeteoAlarm
     private static Alert vigilance(double lat, double lon) throws Exception {
         JSONArray towns = new JSONArray(get(String.format(Locale.US,
-                "https://geo.api.gouv.fr/communes?lat=%f&lon=%f&fields=codeDepartement", lat, lon)));
+                "https://geo.api.gouv.fr/communes?lat=%f&lon=%f&fields=departement", lat, lon)));
         if (towns.length() == 0) return null;
-        String dept = towns.getJSONObject(0).getString("codeDepartement");
-        String where = "domain_id=\"" + dept + "\"";
-        JSONArray rows = new JSONObject(get("https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/"
-                + "weatherref-france-vigilance-meteo-departement/records?limit=100&where="
-                + URLEncoder.encode(where, "UTF-8"))).getJSONArray("results");
-        SimpleDateFormat utc = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US);
-        utc.setTimeZone(TimeZone.getTimeZone("UTC"));
-        String now = utc.format(new Date());
-        // today's bulletin first; once it has expired (e.g. just after midnight), fall back to J1
-        int max = 0;
+        JSONObject department = towns.getJSONObject(0).getJSONObject("departement");
+        String code = department.getString("code");
+        String name = plain(department.getString("nom"));
+        JSONArray warnings = new JSONObject(get("https://feeds.meteoalarm.org/api/v1/warnings/feeds-france"))
+                .getJSONArray("warnings");
+        long now = System.currentTimeMillis();
+        int max = 1;
         String what = "";
-        for (String echeance : new String[]{"J", "J1"}) {
-            for (int i = 0; i < rows.length(); i++) {
-                JSONObject row = rows.getJSONObject(i);
-                if (!echeance.equals(row.optString("echeance"))
-                        || row.getString("end_time").compareTo(now) < 0) continue;
-                int color = row.getInt("color_id");
-                if (color > max) {
-                    max = color;
-                    what = row.getString("phenomenon");
-                } else if (color == max && !what.contains(row.getString("phenomenon"))) {
-                    what += ", " + row.getString("phenomenon");
-                }
+        for (int i = 0; i < warnings.length(); i++) {
+            JSONArray infos = warnings.getJSONObject(i).getJSONObject("alert").optJSONArray("info");
+            if (infos == null || infos.length() == 0) continue;
+            JSONObject info = infos.getJSONObject(0);
+            for (int j = 1; j < infos.length(); j++) {
+                if (infos.getJSONObject(j).optString("language").startsWith("fr")) info = infos.getJSONObject(j);
             }
-            if (max > 0) break;
+            // in force now or starting within 24 hours
+            String onset = info.optString("onset", info.optString("effective"));
+            if (time(info.getString("expires")) < now
+                    || (!onset.isEmpty() && time(onset) > now + 86400000L)
+                    || !covers(info.optJSONArray("area"), name)) continue;
+            int level = number(parameter(info, "awareness_level"));
+            int type = number(parameter(info, "awareness_type"));
+            String[] types = {"", "vent", "neige-verglas", "orages", "brouillard", "canicule", "grand froid",
+                    "vagues-submersion", "feux de forêt", "avalanches", "pluie", "", "inondation", "pluie-inondation"};
+            String label = type > 0 && type < types.length ? types[type] : info.optString("event");
+            if (level > max) {
+                max = level;
+                what = label;
+            } else if (level == max && level > 1 && !what.contains(label)) {
+                what += ", " + label;
+            }
         }
-        if (max == 0) return new Alert(0, "Vigilance indisponible (" + dept + ") : "
-                + (rows.length() == 0 ? "aucune donnée" : "données périmées"));
-        if (max == 1) return new Alert(1, "");
+        if (max == 1) return new Alert(0, "Aucune vigilance signalée (" + code + ", MeteoAlarm)");
         String level = max == 2 ? "Vigilance jaune" : max == 3 ? "Vigilance orange" : "Vigilance rouge";
-        return new Alert(max, level + " (" + dept + ") : " + what);
+        return new Alert(Math.min(max, 4), level + " (" + code + ") : " + what);
+    }
+
+    private static boolean covers(JSONArray areas, String name) {
+        for (int i = 0; areas != null && i < areas.length(); i++) {
+            if (plain(areas.optJSONObject(i).optString("areaDesc")).equals(name)) return true;
+        }
+        return false;
+    }
+
+    // lower case, without accents, hyphens or apostrophes
+    private static String plain(String s) {
+        return Normalizer.normalize(s, Normalizer.Form.NFD).replaceAll("\\p{M}", "")
+                .toLowerCase(Locale.ROOT).replaceAll("[^a-z]", "");
+    }
+
+    private static String parameter(JSONObject info, String key) {
+        JSONArray list = info.optJSONArray("parameter");
+        for (int i = 0; list != null && i < list.length(); i++) {
+            JSONObject p = list.optJSONObject(i);
+            if (key.equals(p.optString("valueName"))) return p.optString("value");
+        }
+        return "";
+    }
+
+    // "2; yellow; Moderate" -> 2
+    private static int number(String value) {
+        String first = value.split(";")[0].trim();
+        return first.matches("\\d+") ? Integer.parseInt(first) : 0;
+    }
+
+    private static long time(String iso) throws Exception {
+        String s = iso.replaceAll("\\.\\d+", "").replaceAll("Z$", "+0000")
+                .replaceAll("([+-]\\d\\d):(\\d\\d)$", "$1$2");
+        return new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssZ", Locale.US).parse(s).getTime();
     }
 
     public static int iconColor(String name) {
