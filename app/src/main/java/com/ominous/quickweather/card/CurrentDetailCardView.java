@@ -20,6 +20,9 @@
 package com.ominous.quickweather.card;
 
 import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 import android.content.Intent;
 import android.view.View;
 
@@ -36,6 +39,7 @@ import java.util.Locale;
 
 public class CurrentDetailCardView extends BaseDetailCardView {
     private long currentDate = 0;
+    private String dayKey = "";
 
     public CurrentDetailCardView(Context context) {
         super(context);
@@ -48,6 +52,31 @@ public class CurrentDetailCardView extends BaseDetailCardView {
         forecastTitleSpacer.setText(R.string.text_today);
 
         ViewUtils.setAccessibilityInfo(this, context.getString(R.string.format_label_open, context.getString(R.string.forecast_desc)), null);
+
+        // long press: mark or unmark this day in gold
+        setOnLongClickListener(v -> {
+            boolean marked = !marks().getBoolean(dayKey, false);
+            if (marked) marks().edit().putBoolean(dayKey, true).apply();
+            else marks().edit().remove(dayKey).apply();
+            showMark();
+            return true;
+        });
+    }
+
+    private SharedPreferences marks() {
+        return getContext().getSharedPreferences("marked_days", Context.MODE_PRIVATE);
+    }
+
+    private void showMark() {
+        GradientDrawable gold = null;
+        if (marks().getBoolean(dayKey, false)) {
+            float dp = getResources().getDisplayMetrics().density;
+            gold = new GradientDrawable();
+            gold.setColor(Color.argb(60, 255, 193, 7));
+            gold.setStroke(Math.round(3 * dp), Color.rgb(212, 160, 23));
+            gold.setCornerRadius(2 * dp);
+        }
+        setForeground(gold);
     }
 
     @Override
@@ -62,6 +91,9 @@ public class CurrentDetailCardView extends BaseDetailCardView {
 
         currentDate = data.dt;
         calendar.setTimeInMillis(currentDate);
+
+        dayKey = calendar.get(Calendar.YEAR) + "-" + calendar.get(Calendar.DAY_OF_YEAR);
+        showMark();
 
         forecastIcon.setImageResource(data.weatherIconRes);
 

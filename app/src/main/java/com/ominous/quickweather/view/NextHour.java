@@ -108,7 +108,17 @@ public final class NextHour {
         }
     }
 
+    // one retry: a single slow or refused request should not hide the alerts
     private static String get(String url) throws Exception {
+        try {
+            return fetch(url);
+        } catch (java.io.IOException e) {
+            Thread.sleep(1500);
+            return fetch(url);
+        }
+    }
+
+    private static String fetch(String url) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setConnectTimeout(8000);
         c.setReadTimeout(8000);
@@ -123,25 +133,30 @@ public final class NextHour {
                 "https://geo.api.gouv.fr/communes?lat=%f&lon=%f&fields=codeDepartement", lat, lon)));
         if (towns.length() == 0) return null;
         String dept = towns.getJSONObject(0).getString("codeDepartement");
-        String where = "domain_id=\"" + dept + "\" and echeance=\"J\"";
+        String where = "domain_id=\"" + dept + "\"";
         JSONArray rows = new JSONObject(get("https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/"
                 + "weatherref-france-vigilance-meteo-departement/records?limit=100&where="
                 + URLEncoder.encode(where, "UTF-8"))).getJSONArray("results");
         SimpleDateFormat utc = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US);
         utc.setTimeZone(TimeZone.getTimeZone("UTC"));
         String now = utc.format(new Date());
+        // today's bulletin first; once it has expired (e.g. just after midnight), fall back to J1
         int max = 0;
         String what = "";
-        for (int i = 0; i < rows.length(); i++) {
-            JSONObject row = rows.getJSONObject(i);
-            if (row.getString("end_time").compareTo(now) < 0) continue;
-            int color = row.getInt("color_id");
-            if (color > max) {
-                max = color;
-                what = row.getString("phenomenon");
-            } else if (color == max && !what.contains(row.getString("phenomenon"))) {
-                what += ", " + row.getString("phenomenon");
+        for (String echeance : new String[]{"J", "J1"}) {
+            for (int i = 0; i < rows.length(); i++) {
+                JSONObject row = rows.getJSONObject(i);
+                if (!echeance.equals(row.optString("echeance"))
+                        || row.getString("end_time").compareTo(now) < 0) continue;
+                int color = row.getInt("color_id");
+                if (color > max) {
+                    max = color;
+                    what = row.getString("phenomenon");
+                } else if (color == max && !what.contains(row.getString("phenomenon"))) {
+                    what += ", " + row.getString("phenomenon");
+                }
             }
+            if (max > 0) break;
         }
         if (max == 0) return new Alert(0, "Vigilance indisponible");
         if (max == 1) return new Alert(1, "");
