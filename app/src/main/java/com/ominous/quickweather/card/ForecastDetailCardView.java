@@ -71,6 +71,9 @@ public class ForecastDetailCardView extends BaseDetailCardView {
                     new Date(data.dt),
                     weatherModel.currentWeather.timezone);
 
+            markKey = "h" + data.dt;
+            showMark();
+
             forecastIcon.setImageResource(data.weatherIconRes);
 
             forecastTitle.setText(hourText);

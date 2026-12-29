@@ -21,6 +21,9 @@ package com.ominous.quickweather.card;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 import android.view.MotionEvent;
 import android.view.ViewConfiguration;
 import android.widget.HorizontalScrollView;
@@ -49,6 +52,7 @@ public abstract class BaseDetailCardView extends BaseCardView {
     protected final WeatherPreferences weatherPreferences;
 
     private float initialX;
+    protected String markKey = "";
 
     public BaseDetailCardView(Context context) {
         super(context);
@@ -69,6 +73,31 @@ public abstract class BaseDetailCardView extends BaseCardView {
         colorHelper = ColorHelper.getInstance(getContext());
         weatherUtils = WeatherUtils.getInstance(getContext());
         weatherPreferences = WeatherPreferences.getInstance(getContext());
+
+        // long press: mark or unmark this day in gold
+        setOnLongClickListener(v -> {
+            boolean marked = !marks().getBoolean(markKey, false);
+            if (marked) marks().edit().putBoolean(markKey, true).apply();
+            else marks().edit().remove(markKey).apply();
+            showMark();
+            return true;
+        });
+    }
+
+    private SharedPreferences marks() {
+        return getContext().getSharedPreferences("marked_days", Context.MODE_PRIVATE);
+    }
+
+    protected void showMark() {
+        GradientDrawable gold = null;
+        if (marks().getBoolean(markKey, false)) {
+            float dp = getResources().getDisplayMetrics().density;
+            gold = new GradientDrawable();
+            gold.setColor(Color.argb(60, 255, 193, 7));
+            gold.setStroke(Math.round(3 * dp), Color.rgb(212, 160, 23));
+            gold.setCornerRadius(2 * dp);
+        }
+        setForeground(gold);
     }
 
     @Override

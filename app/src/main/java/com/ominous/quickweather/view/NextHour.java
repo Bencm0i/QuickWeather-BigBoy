@@ -60,7 +60,10 @@ public final class NextHour {
                 Alert alert = vigilance(lat, lon);
                 if (alert != null) post(gustView, url, () -> showBanner(banner, alert));
             } catch (Exception e) {
-                post(gustView, url, () -> showBanner(banner, new Alert(0, "Vigilance indisponible")));
+                String why = e.getClass().getSimpleName() + " " + e.getMessage();
+                if (why.length() > 90) why = why.substring(0, 90);
+                String text = "Vigilance indisponible : " + why;
+                post(gustView, url, () -> showBanner(banner, new Alert(0, text)));
             }
         }).start();
     }
@@ -122,6 +125,8 @@ public final class NextHour {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setConnectTimeout(8000);
         c.setReadTimeout(8000);
+        int code = c.getResponseCode();
+        if (code != 200) throw new java.io.IOException("HTTP " + code + " " + c.getURL().getHost());
         try (InputStream in = c.getInputStream(); Scanner s = new Scanner(in, "UTF-8")) {
             return s.useDelimiter("\\A").next();
         }
@@ -158,7 +163,8 @@ public final class NextHour {
             }
             if (max > 0) break;
         }
-        if (max == 0) return new Alert(0, "Vigilance indisponible");
+        if (max == 0) return new Alert(0, "Vigilance indisponible (" + dept + ") : "
+                + (rows.length() == 0 ? "aucune donnée" : "données périmées"));
         if (max == 1) return new Alert(1, "");
         String level = max == 2 ? "Vigilance jaune" : max == 3 ? "Vigilance orange" : "Vigilance rouge";
         return new Alert(max, level + " (" + dept + ") : " + what);
