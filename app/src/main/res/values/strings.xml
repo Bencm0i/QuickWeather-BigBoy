@@ -339,4 +339,6 @@
         <item>Darksky</item>
     </string-array>
 
+    <string name="map_lock">Lock map</string>
+    <string name="map_unlock">Unlock map</string>
 </resources>

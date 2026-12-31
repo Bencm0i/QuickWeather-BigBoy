@@ -26,8 +26,8 @@ android {
         applicationId "com.ominous.quickweather"
         minSdkVersion 21
         targetSdkVersion 36
-        versionCode 112
-        versionName "2.8.7-retouches"
+        versionCode 113
+        versionName "2.8.7-cadenas"
     }
     buildTypes {
         debug {

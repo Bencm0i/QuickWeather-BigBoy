@@ -56,6 +56,19 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_lock"
+            style="@style/QuickWeather.OutlinedButton"
+            android:layout_width="@dimen/margin_double"
+            android:layout_height="@dimen/margin_double"
+            android:layout_marginTop="@dimen/margin_quarter"
+            android:layout_marginEnd="@dimen/margin_half"
+            android:visibility="gone"
+            app:icon="@drawable/ic_lock_open_white_24dp"
+            app:iconSize="20dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/button_expand" />
+
         <!-- only this button needs the iconSize = 20dp -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_compasscenter"
@@ -68,7 +81,7 @@
             app:icon="@drawable/ic_gps_not_fixed_white_24dp"
             app:iconSize="20dp"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/button_expand" />
+            app:layout_constraintTop_toBottomOf="@id/button_lock" />
 
         <FrameLayout
             android:id="@+id/button_compassnorth_frame"

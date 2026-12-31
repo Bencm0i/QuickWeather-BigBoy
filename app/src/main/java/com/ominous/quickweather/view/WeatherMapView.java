@@ -24,6 +24,7 @@ import android.animation.AnimatorListenerAdapter;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.content.res.TypedArray;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -137,6 +138,9 @@ public class WeatherMapView extends ConstraintLayout implements View.OnClickList
     private final MaterialButton buttonCompassNorth;
     private final MaterialButton buttonAttribution;
     private final MaterialButton buttonLegend;
+    private final MaterialButton buttonLock;
+    private final SharedPreferences lockPreferences;
+    private boolean isLocked;
     private final ImageView buttonCompassNorthIcon;
     private final RangeSlider radarSlider;
     private final FrameLayout buttonCompassNorthFrame;
@@ -217,6 +221,10 @@ public class WeatherMapView extends ConstraintLayout implements View.OnClickList
         buttonCompassNorth = findViewById(R.id.button_compassnorth);
         buttonAttribution = findViewById(R.id.button_attribution);
         buttonLegend = findViewById(R.id.button_legend);
+        buttonLock = findViewById(R.id.button_lock);
+        lockPreferences = context.getSharedPreferences("map_lock", Context.MODE_PRIVATE);
+        isLocked = weatherMapViewType == WeatherMapViewType.RADAR &&
+                lockPreferences.getBoolean("locked", false);
         radarLoadingIndicator = findViewById(R.id.radar_loading_indicator);
 
         buttonZoomIn.setOnClickListener(this);
@@ -227,6 +235,8 @@ public class WeatherMapView extends ConstraintLayout implements View.OnClickList
         buttonExpand.setOnClickListener(this);
         buttonAttribution.setOnClickListener(this);
         buttonLegend.setOnClickListener(this);
+        buttonLock.setOnClickListener(this);
+        updateLockButton();
 
         nextFrameRunnable = () -> mapView.getMapAsync(
                 mapLibreMap -> mapLibreMap.getStyle(
@@ -292,7 +302,9 @@ public class WeatherMapView extends ConstraintLayout implements View.OnClickList
             mapLibreMap.addOnRotateListener(weatherMapAnimationListener);
 
             if (weatherMapViewType == WeatherMapViewType.RADAR) {
-                weatherMapAnimationListener.centerCamera();
+                uiSettings.setAllGesturesEnabled(!isLocked);
+                weatherMapAnimationListener.applyLockVisibility();
+                weatherMapAnimationListener.restoreCamera();
 
                 mapLibreMap.addOnMapClickListener(weatherMapAnimationListener);
                 mapLibreMap.addOnCameraMoveStartedListener(weatherMapAnimationListener);
@@ -313,7 +325,10 @@ public class WeatherMapView extends ConstraintLayout implements View.OnClickList
                         }
 
                         //Finds RecyclerView and stops it from stealing touch event
-                        recursivelyFindRecyclerView(v.getParent());
+                        //Locked map : the page scrolls normally over it
+                        if (!isLocked) {
+                            recursivelyFindRecyclerView(v.getParent());
+                        }
 
                         return false;
                     });
@@ -338,6 +353,7 @@ public class WeatherMapView extends ConstraintLayout implements View.OnClickList
             buttonPlayPause.setVisibility(View.VISIBLE);
             buttonExpand.setVisibility(View.VISIBLE);
             buttonLegend.setVisibility(View.VISIBLE);
+            buttonLock.setVisibility(View.VISIBLE);
 
             radarSlider.addOnChangeListener((slider, value, fromUser) -> {
                 if (fromUser) {
@@ -543,7 +559,7 @@ public class WeatherMapView extends ConstraintLayout implements View.OnClickList
         }
 
         if (weatherMapAnimationListener != null) {
-            weatherMapAnimationListener.centerCamera();
+            weatherMapAnimationListener.restoreCamera();
         }
 
         if (isPlaying) {
@@ -584,6 +600,13 @@ public class WeatherMapView extends ConstraintLayout implements View.OnClickList
 
         buttonPlayPause.setIcon(ContextCompat.getDrawable(getContext(), isPlaying ? R.drawable.ic_pause_white_24dp : R.drawable.ic_play_arrow_white_24dp));
         setSliderLabelVisible(isPlaying);
+    }
+
+    private void updateLockButton() {
+        buttonLock.setIcon(ContextCompat.getDrawable(getContext(),
+                isLocked ? R.drawable.ic_lock_white_24dp : R.drawable.ic_lock_open_white_24dp));
+        buttonLock.setContentDescription(getContext().getString(
+                isLocked ? R.string.map_unlock : R.string.map_lock));
     }
 
     private Symbol createMappickerSymbol(SymbolManager symbolManager, Style style) {
@@ -814,6 +837,10 @@ public class WeatherMapView extends ConstraintLayout implements View.OnClickList
             showAttributionDialog();
         } else if (v.getId() == R.id.button_legend) {
             dialogHelper.showLegendDialog(currentTheme.ordinal());
+        } else if (v.getId() == R.id.button_lock) {
+            if (weatherMapAnimationListener != null) {
+                weatherMapAnimationListener.toggleLock();
+            }
         } else if (v.getId() == R.id.button_expand) {
             if (onFullscreenClickedListener != null) {
                 onFullscreenClickedListener.onFullscreenClicked(!isFullscreen);
@@ -1045,18 +1072,22 @@ public class WeatherMapView extends ConstraintLayout implements View.OnClickList
             doAnimation(buttonExpand, areControlsVisible);
             doAnimation(buttonPlayPause, areControlsVisible);
             doAnimation(radarSlider, areControlsVisible);
-            doAnimation(buttonZoomIn, areControlsVisible);
-            doAnimation(buttonZoomOut, areControlsVisible);
+            doAnimation(buttonLock, areControlsVisible);
             doAnimation(buttonAttribution, areControlsVisible);
             doAnimation(buttonLegend, areControlsVisible);
 
-            if (isRotationControlVisible) {
-                doAnimation(buttonCompassNorthFrame, areControlsVisible);
-                doAnimation(buttonCompassNorth, areControlsVisible);
-            }
+            if (!isLocked) {
+                doAnimation(buttonZoomIn, areControlsVisible);
+                doAnimation(buttonZoomOut, areControlsVisible);
 
-            if (isPanControlVisible) {
-                doAnimation(buttonCompassCenter, areControlsVisible);
+                if (isRotationControlVisible) {
+                    doAnimation(buttonCompassNorthFrame, areControlsVisible);
+                    doAnimation(buttonCompassNorth, areControlsVisible);
+                }
+
+                if (isPanControlVisible) {
+                    doAnimation(buttonCompassCenter, areControlsVisible);
+                }
             }
 
             return true;
@@ -1109,6 +1140,82 @@ public class WeatherMapView extends ConstraintLayout implements View.OnClickList
                                     .build()
                     ),
                     ANIMATION_DURATION);
+        }
+
+        public void toggleLock() {
+            isLocked = !isLocked;
+
+            SharedPreferences.Editor editor = lockPreferences.edit().putBoolean("locked", isLocked);
+
+            if (isLocked) {
+                mapLibreMap.cancelTransitions();
+
+                CameraPosition c = mapLibreMap.getCameraPosition();
+
+                if (c.target != null) {
+                    editor.putFloat("latitude", (float) c.target.getLatitude())
+                            .putFloat("longitude", (float) c.target.getLongitude())
+                            .putFloat("zoom", (float) c.zoom)
+                            .putFloat("bearing", (float) c.bearing)
+                            .putFloat("location_latitude", (float) currentLatitude)
+                            .putFloat("location_longitude", (float) currentLongitude);
+                }
+            }
+
+            editor.apply();
+
+            mapLibreMap.getUiSettings().setAllGesturesEnabled(!isLocked);
+            updateLockButton();
+            applyLockVisibility();
+        }
+
+        public void applyLockVisibility() {
+            boolean visible = !isLocked && areControlsVisible;
+
+            doAnimation(buttonZoomIn, visible);
+            doAnimation(buttonZoomOut, visible);
+
+            if (isLocked) {
+                doAnimation(buttonCompassCenter, false);
+                doAnimation(buttonCompassNorthFrame, false);
+            } else {
+                //The view may be off center or rotated after unlocking
+                CameraPosition c = mapLibreMap.getCameraPosition();
+
+                isPanControlVisible = c.target != null &&
+                        (Math.abs(c.target.getLatitude() - currentLatitude) > 0.01 ||
+                                Math.abs(c.target.getLongitude() - currentLongitude) > 0.01);
+                isRotationControlVisible = Math.abs(c.bearing) > 0.5;
+
+                if (isPanControlVisible && areControlsVisible) {
+                    doAnimation(buttonCompassCenter, true);
+                }
+
+                if (isRotationControlVisible && areControlsVisible) {
+                    buttonCompassNorthIcon.setRotation((float) -c.bearing - 45);
+                    doAnimation(buttonCompassNorthFrame, true);
+                    doAnimation(buttonCompassNorth, true);
+                }
+            }
+        }
+
+        //Locked : back to the saved view, as long as it belongs to the displayed location
+        public void restoreCamera() {
+            if (isLocked && lockPreferences.contains("zoom") &&
+                    Math.abs(lockPreferences.getFloat("location_latitude", 0) - currentLatitude) < 0.05 &&
+                    Math.abs(lockPreferences.getFloat("location_longitude", 0) - currentLongitude) < 0.05) {
+                mapLibreMap.moveCamera(
+                        CameraUpdateFactory.newCameraPosition(
+                                new CameraPosition.Builder()
+                                        .target(new LatLng(
+                                                lockPreferences.getFloat("latitude", 0),
+                                                lockPreferences.getFloat("longitude", 0)))
+                                        .zoom(lockPreferences.getFloat("zoom", 6.4f))
+                                        .bearing(lockPreferences.getFloat("bearing", 0))
+                                        .build()));
+            } else {
+                centerCamera();
+            }
         }
 
         public void resetCameraRotation() {

@@ -243,4 +243,6 @@
     <string name="advanced_weather_details">Détails météo</string>
     <string name="advanced_weather_details_expanded">Étendu</string>
     <string name="advanced_weather_details_minimized">Minimisé</string>
+    <string name="map_lock">Verrouiller la carte</string>
+    <string name="map_unlock">Déverrouiller la carte</string>
 </resources>
