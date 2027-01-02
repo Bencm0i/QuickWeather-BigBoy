@@ -24,8 +24,10 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
+import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.ViewConfiguration;
+import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -51,6 +53,7 @@ public abstract class BaseDetailCardView extends BaseCardView {
     protected final WeatherUtils weatherUtils;
     protected final WeatherPreferences weatherPreferences;
 
+    private final ImageView star;
     private float initialX;
     protected String markKey = "";
 
@@ -74,14 +77,23 @@ public abstract class BaseDetailCardView extends BaseCardView {
         weatherUtils = WeatherUtils.getInstance(getContext());
         weatherPreferences = WeatherPreferences.getInstance(getContext());
 
-        // long press: mark or unmark this day in gold
-        setOnLongClickListener(v -> {
+        // star button: mark or unmark this day in gold
+        int size = Math.round(48 * getResources().getDisplayMetrics().density);
+        int padding = size / 4;
+
+        star = new ImageView(context);
+        star.setPadding(padding, padding, padding, padding);
+        star.setContentDescription("Marquer en doré");
+        star.setOnClickListener(v -> {
             boolean marked = !marks().getBoolean(markKey, false);
             if (marked) marks().edit().putBoolean(markKey, true).apply();
             else marks().edit().remove(markKey).apply();
             showMark();
-            return true;
         });
+        addView(star, new FrameLayout.LayoutParams(size, size, Gravity.END | Gravity.CENTER_VERTICAL));
+
+        // keep the end of the scrolling text clear of the star
+        scrollView.setPaddingRelative(0, 0, size, 0);
     }
 
     private SharedPreferences marks() {
@@ -89,8 +101,14 @@ public abstract class BaseDetailCardView extends BaseCardView {
     }
 
     protected void showMark() {
+        boolean marked = marks().getBoolean(markKey, false);
+
+        star.setImageResource(marked ? R.drawable.ic_star_white_24dp : R.drawable.ic_star_outline_24dp);
+        star.setColorFilter(marked ? Color.rgb(212, 160, 23) : Color.GRAY);
+        star.setSelected(marked);
+
         GradientDrawable gold = null;
-        if (marks().getBoolean(markKey, false)) {
+        if (marked) {
             float dp = getResources().getDisplayMetrics().density;
             gold = new GradientDrawable();
             gold.setColor(Color.argb(60, 255, 193, 7));
@@ -102,7 +120,10 @@ public abstract class BaseDetailCardView extends BaseCardView {
 
     @Override
     public boolean onInterceptTouchEvent(MotionEvent ev) {
-        return true;
+        // let the star receive its own touches, the card takes all the others
+        boolean onStar = ev.getX() >= star.getLeft() && ev.getX() <= star.getRight()
+                && ev.getY() >= star.getTop() && ev.getY() <= star.getBottom();
+        return !onStar;
     }
 
     @SuppressLint("ClickableViewAccessibility")
